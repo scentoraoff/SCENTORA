@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -39,6 +37,7 @@ header{padding:24px 18px;text-align:center;border-bottom:1px solid #443a29}
 .stock{font:11px Arial;color:#b7aa91;margin:9px 0}
 .order{display:block;text-align:center;background:var(--gold);color:#17130d;text-decoration:none;padding:11px 5px;font:12px Arial;font-weight:bold;margin-top:auto}
 .order.disabled{background:#514b40;color:#c3b9a8;pointer-events:none}
+.snap-link{display:inline-block;margin-top:16px;padding:12px 22px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font:12px Arial;letter-spacing:1px}
 footer{text-align:center;border-top:1px solid #443a29;padding:35px 15px;color:#a99d88;font:12px/1.8 Arial}
 footer strong{color:var(--gold);letter-spacing:4px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero h1{font-size:52px}.section{max-width:1150px;margin:auto}}
@@ -57,7 +56,7 @@ footer strong{color:var(--gold);letter-spacing:4px}
   <nav class="filters" id="filters" aria-label="Filtrer par marque"></nav>
   <div class="grid" id="products"></div>
 </main>
-<footer><strong>SCENTORA</strong><br>L'élégance se porte.<br>Commandes et renseignements sur WhatsApp.</footer>
+<footer><strong>SCENTORA</strong><br>L'élégance se porte.<br>Commandes sur WhatsApp et actualités sur Snapchat.<br><a class="snap-link" href="https://snapchat.com/t/mgmPu4mm" target="_blank" rel="noopener">NOUS SUIVRE SUR SNAPCHAT</a></footer>
 <script>
 const WHATSAPP = "33752894078";
 const products = [
@@ -76,15 +75,15 @@ const products = [
 {brand:"REEF",name:"Veridian",volume:"150 ml",price:60,old:90,image:"F3AC0B19-3C73-4F7F-9EFE-42CBB5A325F6.png",description:"Une composition raffinée aux contrastes délicats. Les notes lumineuses et florales se fondent dans un sillage doux, vanillé et ambré.",notes:"Encens • Fleur d'amandier • Clémentine • Jasmin • Pivoine • Vanille • Ambre"},
 {brand:"REEF",name:"Coffret Violet Musk",type:"Coffret",price:80,old:120,image:"655D05DF-CB9E-4781-97FA-A8941BCCCD43.png",description:"L'univers Violet Musk présenté dans un coffret élégant. Une belle attention à offrir ou à s'offrir."},
 {brand:"REEF",name:"Coffret Pearl Musk",type:"Coffret",price:80,old:120,image:"F59EAE76-322F-423F-9D7B-56DE516D85C1.png",description:"Un coffret raffiné autour de Pearl Musk, idéal pour découvrir ou offrir cet univers doux et enveloppant."},
-{brand:"MAISON FRAGRANZA",name:"Rosa Vento",image:"A_REMPLACER_ROSA_VENTO",description:"Une création de caractère signée Maison Fragranza. Une fragrance à découvrir pour affirmer sa personnalité et signer sa présence."},
-{brand:"MAISON FRAGRANZA",name:"Santal Gourmand",image:"A_REMPLACER_SANTAL_GOURMAND",description:"Une invitation à découvrir un univers chaleureux et gourmand, pour les amateurs de fragrances enveloppantes."},
-{brand:"MAISON FRAGRANZA",name:"Fragamour",image:"A_REMPLACER_FRAGAMOUR",description:"Une fragrance de caractère qui invite à laisser une empreinte élégante et mémorable."},
-{brand:"MAISON FRAGRANZA",name:"BLVD Haussmann",image:"A_REMPLACER_BLVD_HAUSSMANN",description:"Une création au nom évocateur, inspirée par l'élégance urbaine et le raffinement parisien."},
-{brand:"MAISON FRAGRANZA",name:"Cœur Blanc",image:"A_REMPLACER_COEUR_BLANC",description:"Une fragrance au nom délicat, pensée pour celles et ceux qui apprécient les signatures élégantes et lumineuses."},
-{brand:"LATTAFA",name:"Art of Universe",image:"A_REMPLACER_ART_OF_UNIVERSE",description:"Une création Lattafa à découvrir pour son univers singulier et sa personnalité affirmée."},
-{brand:"LATTAFA",name:"Coffret Art of Universe",type:"Coffret",image:"A_REMPLACER_COFFRET_ART_OF_UNIVERSE",description:"Art of Universe dans sa présentation coffret, une belle idée pour offrir ou se faire plaisir."},
-{brand:"PARIS CORNER",name:"Taskeen Lactéa Divina",image:"A_REMPLACER_LACTEA_DIVINA",description:"Une composition gourmande et enveloppante. Le cacao et l'encens ouvrent la fragrance, avant un cœur floral et un fond crémeux.",notes:"Cacao • Encens • Jasmin • Tubéreuse • Lait • Vanille • Tonka"},
-{brand:"IBRAQ",name:"Coffret Tobacco — 9 parfums",type:"Coffret",image:"A_REMPLACER_IBRAQ_TOBACCO",description:"Neuf fragrances de 20 ml à découvrir, chacune inspirée d'un univers du tabac à travers différentes destinations.",volume:"9 × 20 ml"}
+{brand:"MAISON FRAGRANZA",name:"Rosa Vento",image:"rosa-vento.webp",description:"Une création de caractère signée Maison Fragranza. Une fragrance à découvrir pour affirmer sa personnalité et signer sa présence."},
+{brand:"MAISON FRAGRANZA",name:"Santal Gourmand",image:"santal-gourmand.webp",description:"Une invitation à découvrir un univers chaleureux et gourmand, pour les amateurs de fragrances enveloppantes."},
+{brand:"MAISON FRAGRANZA",name:"Fragamour",image:"fragamour.webp",description:"Une fragrance de caractère qui invite à laisser une empreinte élégante et mémorable."},
+{brand:"MAISON FRAGRANZA",name:"BLVD Haussmann",image:"blvd-haussmann.webp",description:"Une création au nom évocateur, inspirée par l'élégance urbaine et le raffinement parisien."},
+{brand:"MAISON FRAGRANZA",name:"Cœur Blanc",image:"coeur-blanc.webp",description:"Une fragrance au nom délicat, pensée pour celles et ceux qui apprécient les signatures élégantes et lumineuses."},
+{brand:"LATTAFA",name:"Art of Universe",image:"art-of-universe.webp",description:"Une création Lattafa à découvrir pour son univers singulier et sa personnalité affirmée."},
+{brand:"LATTAFA",name:"Coffret Art of Universe",type:"Coffret",image:"coffret-art-of-universe.webp",description:"Art of Universe dans sa présentation coffret, une belle idée pour offrir ou se faire plaisir."},
+{brand:"PARIS CORNER",name:"Taskeen Lactéa Divina",image:"taskeen-lactea-divina.webp",description:"Une composition gourmande et enveloppante. Le cacao et l'encens ouvrent la fragrance, avant un cœur floral et un fond crémeux.",notes:"Cacao • Encens • Jasmin • Tubéreuse • Lait • Vanille • Tonka"},
+{brand:"IBRAQ",name:"Coffret Tobacco — 9 parfums",type:"Coffret",image:"ibraq-coffret-tobacco.webp",description:"Neuf fragrances de 20 ml à découvrir, chacune inspirée d'un univers du tabac à travers différentes destinations.",volume:"9 × 20 ml"}
 ];
 
 // Stocks volontairement à zéro tant que les quantités réelles ne sont pas saisies.
@@ -126,13 +125,5 @@ function renderProducts(){
 }
 renderFilters(); renderProducts();
 </script>
-  <div style="text-align:center;padding:25px 15px;">
-  <a href="https://snapchat.com/t/mgmPu4mm"
-     target="_blank"
-     rel="noopener"
-     style="display:inline-block;background:#c8a96b;color:#10100f;padding:15px 25px;text-decoration:none;font-family:Arial;font-weight:bold;letter-spacing:1px;">
-    NOUS SUIVRE SUR SNAPCHAT 👻
-  </a>
-</div>
 </body>
 </html>
