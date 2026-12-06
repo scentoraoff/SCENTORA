@@ -47,8 +47,6 @@ a{color:inherit}
   background:linear-gradient(90deg,transparent,var(--gold),#f0dfb8,var(--gold),transparent);
 }
 
-/* HEADER : PETIT LOGO À DROITE */
-
 header{
   height:86px;
   padding:0 22px;
@@ -79,9 +77,7 @@ header > a{
   display:block;
 }
 
-.header-note{
-  display:none;
-}
+.header-note{display:none}
 
 .menu-button{
   grid-column:1;
@@ -101,8 +97,6 @@ header > a{
   background:var(--gold);
   color:#090806;
 }
-
-/* MENU LATÉRAL */
 
 .drawer{
   position:fixed;
@@ -132,9 +126,7 @@ header > a{
   overflow-y:auto;
 }
 
-.drawer.open .drawer-panel{
-  transform:translateX(0);
-}
+.drawer.open .drawer-panel{transform:translateX(0)}
 
 .drawer-top{
   display:flex;
@@ -167,11 +159,7 @@ header > a{
   color:var(--cream);
 }
 
-.drawer-link:hover{
-  color:var(--gold2);
-}
-
-/* SOUS-MENU NOS COLLECTIONS */
+.drawer-link:hover{color:var(--gold2)}
 
 .collections-toggle{
   width:100%;
@@ -196,9 +184,7 @@ header > a{
   transition:transform .3s;
 }
 
-.collections-toggle.open .collections-arrow{
-  transform:rotate(180deg);
-}
+.collections-toggle.open .collections-arrow{transform:rotate(180deg)}
 
 .submenu{
   display:none;
@@ -223,9 +209,7 @@ header > a{
   text-decoration:none;
 }
 
-.submenu a:hover{
-  color:var(--gold2);
-}
+.submenu a:hover{color:var(--gold2)}
 
 .drawer-small{
   margin-top:auto;
@@ -235,8 +219,6 @@ header > a{
   letter-spacing:2px;
   line-height:2;
 }
-
-/* ACCUEIL */
 
 .hero{
   min-height:660px;
@@ -250,8 +232,6 @@ header > a{
     radial-gradient(ellipse at 50% 42%,rgba(128,91,39,.2),transparent 42%),
     linear-gradient(180deg,#080705 0%,#050505 80%);
 }
-
-/* GRAND LOGO SCENTORA AU CENTRE DE L'ACCUEIL */
 
 .hero-logo{
   display:block;
@@ -344,8 +324,6 @@ header > a{
   text-transform:uppercase;
 }
 
-/* BANDEAU DÉFILANT */
-
 .marquee{
   overflow:hidden;
   border-top:1px solid var(--line);
@@ -364,11 +342,7 @@ header > a{
   animation:slide 32s linear infinite;
 }
 
-@keyframes slide{
-  to{transform:translateX(-50%)}
-}
-
-/* COLLECTIONS ET PRODUITS */
+@keyframes slide{to{transform:translateX(-50%)}}
 
 .section{
   max-width:1440px;
@@ -616,8 +590,6 @@ header > a{
   pointer-events:none;
 }
 
-/* AVANTAGES */
-
 .promise{
   border-top:1px solid var(--line);
   border-bottom:1px solid var(--line);
@@ -646,8 +618,6 @@ header > a{
   color:var(--muted);
   letter-spacing:1px;
 }
-
-/* PIED DE PAGE */
 
 footer{
   text-align:center;
@@ -717,8 +687,6 @@ footer{
   to{opacity:1;transform:none}
 }
 
-/* VERSION MOBILE */
-
 @media(min-width:700px){
   .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
   .card{padding:13px}
@@ -737,24 +705,15 @@ footer{
     grid-template-columns:1fr auto 1fr;
   }
 
-  .logo-image{
-    width:95px;
-    height:65px;
-  }
-
-  .menu-button{
-    padding:10px 11px;
-    font-size:9px;
-    letter-spacing:1.5px;
-  }
-
+  .logo-image{width:95px;height:65px}
+  .menu-button{padding:10px 11px;font-size:9px;letter-spacing:1.5px}
   .header-note{display:none}
 
- .hero{
-  min-height:610px;
-  padding-top:20px;
-  place-items:start center;
-}
+  .hero{
+    min-height:610px;
+    padding-top:20px;
+    place-items:start center;
+  }
 
   .hero-logo{
     width:min(250px,75vw);
@@ -764,11 +723,7 @@ footer{
   .hero h1{font-size:59px}
   .hero-kicker{letter-spacing:4px;font-size:9px}
 
-  .section{
-    padding-top:66px;
-    padding-bottom:75px;
-  }
-
+  .section{padding-top:66px;padding-bottom:75px}
   .filters{justify-content:flex-start}
 
   .promise{
@@ -796,6 +751,7 @@ footer{
   }
 }
 </style>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://eioitwvimgelvuoopvad.supabase.co";
@@ -821,8 +777,6 @@ const supabaseClient = window.supabase.createClient(
 
   <div class="header-note">L'art du parfum · Depuis toujours</div>
 </header>
-
-<!-- MENU LATÉRAL -->
 
 <div class="drawer" id="drawer" aria-hidden="true">
   <div class="drawer-panel">
@@ -856,8 +810,6 @@ const supabaseClient = window.supabase.createClient(
 
   </div>
 </div>
-
-<!-- ACCUEIL -->
 
 <section class="hero" id="accueil">
   <div class="hero-content">
@@ -893,8 +845,6 @@ const supabaseClient = window.supabase.createClient(
   </span>
 </div>
 
-<!-- COLLECTION -->
-
 <main class="section" id="collection">
 
   <div class="section-head">
@@ -910,8 +860,6 @@ const supabaseClient = window.supabase.createClient(
   <div class="grid" id="products"></div>
 
 </main>
-
-<!-- AVANTAGES -->
 
 <section class="promise">
 
@@ -934,8 +882,6 @@ const supabaseClient = window.supabase.createClient(
   </div>
 
 </section>
-
-<!-- FOOTER -->
 
 <footer id="footer">
 
@@ -1228,7 +1174,7 @@ notes:"Greek Tobacco : Litchi • Narcisse • Rose • Abricot • Fleur d'oran
 
 ];
 
-/* STOCKS ACTUELS */
+/* STOCKS DE SECOURS : UTILISÉS SI SUPABASE EST INDISPONIBLE */
 
 const stocks = Object.fromEntries(products.map(p => [p.name, 0]));
 
@@ -1263,6 +1209,43 @@ stocks["Art of Universe"] = 0;
 stocks["Coffret Art of Universe"] = 2;
 stocks["Taskeen Lactéa Divina"] = 6;
 stocks["Coffret Tobacco — 9 parfums"] = 2;
+
+/* SYNCHRONISATION DES STOCKS ET PRIX DEPUIS SUPABASE */
+
+async function syncPublicProducts(){
+
+  const { data, error } = await supabaseClient
+    .from("products")
+    .select("name,price,stock");
+
+  if(error){
+    console.error("Erreur de synchronisation Supabase :", error.message);
+    return;
+  }
+
+  if(!data) return;
+
+  data.forEach(row => {
+
+    const product = products.find(p => p.name === row.name);
+
+    if(product){
+
+      if(row.price !== null && row.price !== undefined){
+        product.price = Number(row.price);
+      }
+
+      if(row.stock !== null && row.stock !== undefined){
+        stocks[product.name] = Number(row.stock);
+      }
+
+    }
+
+  });
+
+  renderProducts();
+
+}
 
 /* HISTOIRE DES MAISONS */
 
@@ -1558,8 +1541,14 @@ renderFilters();
 renderStory();
 renderProducts();
 
+/* RÉCUPÉRATION DES PRIX ET STOCKS DEPUIS SUPABASE */
+
+syncPublicProducts();
+
 </script>
+
 <!-- SCENTORA - ESPACE ADMIN -->
+
 <style>
 #adminAccess{position:fixed;bottom:18px;right:18px;z-index:9999;background:#c9a45c;color:#111;border:0;border-radius:30px;padding:13px 20px;font-weight:bold}
 #adminPanel{display:none;position:fixed;inset:0;z-index:10000;background:#111;color:#fff;padding:22px;overflow:auto;font-family:Arial}
@@ -1591,6 +1580,7 @@ renderProducts();
 
 <script>
 (() => {
+
   const panel = document.getElementById("adminPanel");
   const login = document.getElementById("adminLogin");
   const content = document.getElementById("adminContent");
@@ -1605,6 +1595,7 @@ renderProducts();
   };
 
   async function loadProducts() {
+
     productsBox.innerHTML = "Chargement...";
 
     const { data, error } = await supabaseClient
@@ -1620,6 +1611,7 @@ renderProducts();
     productsBox.innerHTML = "";
 
     data.forEach(product => {
+
       const item = document.createElement("div");
       item.className = "adminProduct";
 
@@ -1642,27 +1634,59 @@ renderProducts();
       save.textContent = "Enregistrer";
 
       save.onclick = async () => {
+
+        const newPrice = Number(price.value);
+        const newStock = Number(stock.value);
+
+        if(price.value === "" || stock.value === "" ||
+           !Number.isFinite(newPrice) || !Number.isInteger(newStock) ||
+           newPrice < 0 || newStock < 0){
+
+          alert("Vérifie le prix et le stock saisis.");
+          return;
+
+        }
+
+        save.disabled = true;
+        save.textContent = "Enregistrement...";
+
         const { error } = await supabaseClient
           .from("products")
           .update({
-            price: Number(price.value),
-            stock: Number(stock.value)
+            price: newPrice,
+            stock: newStock
           })
           .eq("id", product.id);
 
         if (error) {
+
           alert("Erreur : " + error.message);
+
         } else {
+
+          product.price = newPrice;
+          product.stock = newStock;
+
+          await syncPublicProducts();
+
           alert(product.name + " mis à jour !");
+
         }
+
+        save.disabled = false;
+        save.textContent = "Enregistrer";
+
       };
 
       item.append(title, price, stock, save);
       productsBox.appendChild(item);
+
     });
+
   }
 
   document.getElementById("adminLoginBtn").onclick = async () => {
+
     const email = document.getElementById("adminEmail").value;
     const password = document.getElementById("adminPassword").value;
 
@@ -1678,18 +1702,26 @@ renderProducts();
 
     login.style.display = "none";
     content.style.display = "block";
+
     loadProducts();
+
   };
 
   document.getElementById("adminRefresh").onclick = loadProducts;
 
   document.getElementById("adminLogout").onclick = async () => {
+
     await supabaseClient.auth.signOut();
+
     content.style.display = "none";
     login.style.display = "block";
+
     document.getElementById("adminPassword").value = "";
+
   };
+
 })();
 </script>
+
 </body>
 </html>
