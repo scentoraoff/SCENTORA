@@ -5,39 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SCENTORA — L'élégance se porte</title>
 <meta name="description" content="SCENTORA — Une sélection de parfums de caractère et de coffrets d'exception.">
+<meta name="theme-color" content="#000000">
 
 <style>
 :root{
-  --black:#10100f;
+  --black:#000000;
   --gold:#c8a96b;
   --cream:#f4efe6;
   --muted:#a9a092;
 }
 *{box-sizing:border-box}
+html{background:#000}
 body{
   margin:0;background:var(--black);color:var(--cream);
   font-family:Georgia,'Times New Roman',serif
 }
 header{
-  padding:24px 18px;text-align:center;
-  border-bottom:1px solid #443a29
+  padding:22px 18px 24px;text-align:center;
+  border-bottom:1px solid #443a29;background:#000
 }
-.logo{
-  font-size:35px;letter-spacing:9px;color:var(--gold)
-}
-.tagline{
-  font-size:12px;letter-spacing:3px;margin-top:9px;color:#ddd
+.logo-image{
+  display:block;width:min(210px,58vw);height:auto;margin:0 auto;
 }
 .hero{
   padding:65px 22px 55px;text-align:center;
-  background:linear-gradient(#171612,#10100f)
+  background:#000
 }
 .hero small{color:var(--gold);letter-spacing:4px}
 .hero h1{font-size:38px;font-weight:400;margin:20px 0}
 .hero p{
   color:#c6beb1;line-height:1.8;max-width:500px;margin:auto
 }
-.section{padding:35px 17px}
+.section{padding:35px 17px;background:#000}
 .section h2{
   text-align:center;color:var(--gold);font-size:25px;
   font-weight:400;letter-spacing:3px
@@ -57,7 +56,7 @@ header{
 }
 .filters button.active{background:var(--gold);color:#17130d}
 .house-story{
-  display:none;background:#191713;border:1px solid #443a29;
+  display:none;background:#101010;border:1px solid #443a29;
   padding:18px;margin:0 0 22px;color:#c6beb1;
   font:13px/1.8 Arial;text-align:center
 }
@@ -71,11 +70,11 @@ header{
   gap:13px
 }
 .card{
-  background:#1b1a17;border:1px solid #393125;padding:10px;
+  background:#090909;border:1px solid #393125;padding:10px;
   display:flex;flex-direction:column;min-width:0
 }
 .photo{
-  width:100%;aspect-ratio:1/1;background:#25221c;
+  width:100%;aspect-ratio:1/1;background:#111;
   display:flex;align-items:center;justify-content:center;overflow:hidden
 }
 .photo img{width:100%;height:100%;object-fit:cover}
@@ -88,7 +87,14 @@ header{
 }
 .name{font-size:17px;margin:7px 0;min-height:40px}
 .description{font:12px/1.6 Arial;color:#c1b9ad;flex:1}
-.notes{font:11px/1.5 Arial;color:#a89c87;margin-top:9px}
+.notes{
+  font:11px/1.7 Arial;color:#c8b58f;margin-top:10px;
+  padding-top:9px;border-top:1px solid #393125
+}
+.notes-label{
+  display:block;color:var(--gold);font-size:10px;
+  letter-spacing:1.5px;margin-bottom:4px;font-weight:bold
+}
 .volume{font:11px Arial;color:#b9a77f;margin-top:8px}
 .price{margin-top:13px;color:var(--gold);font-size:19px}
 .old-price{
@@ -114,9 +120,10 @@ header{
 }
 footer{
   text-align:center;border-top:1px solid #443a29;
-  padding:35px 15px;color:#a99d88;font:12px/1.8 Arial
+  padding:35px 15px;color:#a99d88;font:12px/1.8 Arial;
+  background:#000
 }
-footer strong{color:var(--gold);letter-spacing:4px}
+.footer-logo{display:block;width:min(150px,42vw);height:auto;margin:0 auto 12px}
 @media(min-width:700px){
   .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
   .hero h1{font-size:52px}
@@ -128,8 +135,7 @@ footer strong{color:var(--gold);letter-spacing:4px}
 <body>
 
 <header>
-  <div class="logo">SCENTORA</div>
-  <div class="tagline">L'ÉLÉGANCE SE PORTE</div>
+  <img class="logo-image" src="scentora-logo.png" alt="SCENTORA — L'élégance se porte">
 </header>
 
 <section class="hero">
@@ -144,35 +150,27 @@ footer strong{color:var(--gold);letter-spacing:4px}
 <main class="section">
   <h2>NOTRE SÉLECTION</h2>
   <p class="intro">Des parfums pour révéler votre signature.</p>
-
   <nav class="filters" id="filters" aria-label="Filtrer les produits"></nav>
-
   <div class="house-story" id="houseStory"></div>
-
   <div class="grid" id="products"></div>
 </main>
 
 <footer>
-  <strong>SCENTORA</strong><br>
+  <img class="footer-logo" src="scentora-logo.png" alt="SCENTORA">
   L'élégance se porte.<br>
   Commandes sur WhatsApp et actualités sur Snapchat.<br>
-  <a class="snap-link"
-     href="https://snapchat.com/t/mgmPu4mm"
-     target="_blank" rel="noopener">
-    NOUS SUIVRE SUR SNAPCHAT
-  </a>
+  <a class="snap-link" href="https://snapchat.com/t/mgmPu4mm"
+     target="_blank" rel="noopener">NOUS SUIVRE SUR SNAPCHAT</a>
 </footer>
 
 <script>
 const WHATSAPP = "33652103137";
 
 const products = [
-
 /* ================= REEF ================= */
-
 {
 brand:"REEF",name:"Sea Or",volume:"100 ml",
-price:60,old:80, image:"D6E0E4B7-0364-48D4-99CA-F34BB889688B.png",
+price:60,old:80,image:"D6E0E4B7-0364-48D4-99CA-F34BB889688B.png",
 description:"Une ouverture éclatante d'agrumes qui dévoile un bouquet de fleurs blanches. La vanille et le musc apportent une finition douce, élégante et lumineuse.",
 notes:"Mandarine • Bergamote • Fleurs blanches • Fleur d'oranger • Vanille • Musc • Santal"
 },
@@ -249,8 +247,7 @@ description:"Une composition raffinée aux contrastes délicats. Les notes lumin
 notes:"Encens • Fleur d'amandier • Clémentine • Jasmin • Pivoine • Vanille • Ambre"
 },
 
-/* COFFRETS REEF */
-
+/* ================= COFFRETS REEF ================= */
 {
 brand:"REEF",name:"Coffret Violet Musk",type:"Coffret",
 price:80,old:120,image:"655D05DF-CB9E-4781-97FA-A8941BCCCD43.png",
@@ -263,39 +260,43 @@ description:"Un coffret raffiné autour de Pearl Musk, idéal pour découvrir ou
 },
 
 /* ================= MAISON FRAGRANZA ================= */
-
 {
-brand:"MAISON FRAGRANZA",name:"Rosa Vento",
+brand:"MAISON FRAGRANZA",name:"Rosa Vento",volume:"100 ml",
 price:50,image:"rosa-vento.webp",
-description:"Une création de caractère signée Maison Fragranza. Une fragrance à découvrir pour affirmer sa personnalité et signer sa présence."
+description:"Une fragrance florale et fruitée qui associe l'éclat des fruits rouges à l'élégance d'une rose blanche. La vanille et le caramel apportent une touche douce et gourmande.",
+notes:"Fruits rouges • Fruits exotiques • Rose blanche • Musc poudré • Vanille crémeuse • Caramel fondant"
 },
 {
-brand:"MAISON FRAGRANZA",name:"Santal Gourmand",
+brand:"MAISON FRAGRANZA",name:"Santal Gourmand",volume:"100 ml",
 price:50,image:"santal-gourmand.webp",
-description:"Une invitation à découvrir un univers chaleureux et gourmand, pour les amateurs de fragrances enveloppantes."
+description:"Une composition gourmande où la pistache et la framboise rencontrent un cœur délicat de barbe à papa. Le bois de santal apporte une profondeur chaleureuse.",
+notes:"Pistache • Framboise • Barbe à papa • Bois de santal"
 },
 {
-brand:"MAISON FRAGRANZA",name:"Fragamour",
+brand:"MAISON FRAGRANZA",name:"Fragamour",volume:"100 ml",
 price:50,image:"fragamour.webp",
-description:"Une fragrance de caractère qui invite à laisser une empreinte élégante et mémorable."
+description:"Une fragrance tendre et lumineuse qui marie la fraîcheur de la poire blanche à la délicatesse de la rose de Damas. La vanille et la fève tonka prolongent son sillage.",
+notes:"Poire blanche • Rose de Damas • Vanille Bourbon • Fève tonka"
 },
 {
-brand:"MAISON FRAGRANZA",name:"BLVD Haussmann",
+brand:"MAISON FRAGRANZA",name:"BLVD Haussmann",volume:"100 ml",
 price:50,image:"blvd-haussmann.webp",
-description:"Une création au nom évocateur, inspirée par l'élégance urbaine et le raffinement parisien."
+description:"Une fragrance élégante et structurée où l'iris rencontre la profondeur de l'ambre gris. Le cuir et les notes boisées lui donnent une signature affirmée.",
+notes:"Iris • Fève tonka • Ambre gris • Cuir"
 },
 {
-brand:"MAISON FRAGRANZA",name:"Cœur Blanc",
+brand:"MAISON FRAGRANZA",name:"Cœur Blanc",volume:"100 ml",
 price:50,image:"coeur-blanc.webp",
-description:"Une fragrance au nom délicat, pensée pour celles et ceux qui apprécient les signatures élégantes et lumineuses."
+description:"Une fragrance douce et enveloppante qui associe la rondeur de la vanille à la douceur de la noix de coco. Le musc blanc signe un sillage délicat.",
+notes:"Vanille • Noix de coco • Musc blanc • Bois de cèdre"
 },
 
 /* ================= LATTAFA ================= */
-
 {
-brand:"LATTAFA",name:"Art of Universe",
+brand:"LATTAFA",name:"Art of Universe",volume:"100 ml",
 price:50,image:"art-of-universe.webp",
-description:"Une création Lattafa à découvrir pour son univers singulier et sa personnalité affirmée."
+description:"Une fragrance fraîche et aromatique qui mêle les agrumes et les notes épicées à un cœur fruité et floral. Le cèdre, l'ambre et le musc apportent une finition chaleureuse.",
+notes:"Bergamote • Mandarine • Gingembre • Menthe • Fleur d'oranger • Poire • Bois de cèdre • Ambre • Musc"
 },
 {
 brand:"LATTAFA",name:"Coffret Art of Universe",type:"Coffret",
@@ -304,93 +305,60 @@ description:"Art of Universe dans sa présentation coffret, une belle idée pour
 },
 
 /* ================= PARIS CORNER ================= */
-
 {
-brand:"PARIS CORNER",name:"Taskeen Lactéa Divina",
+brand:"PARIS CORNER",name:"Taskeen Lactéa Divina",volume:"100 ml",
 price:30,image:"taskeen-lactea-divina.webp",
 description:"Une composition gourmande et enveloppante. Le cacao et l'encens ouvrent la fragrance, avant un cœur floral et un fond crémeux.",
-notes:"Cacao • Encens • Jasmin • Tubéreuse • Lait • Vanille • Tonka"
+notes:"Cacao • Encens • Jasmin • Tubéreuse • Lait • Vanille • Fève tonka"
 },
 
 /* ================= IBRAQ ================= */
-
 {
 brand:"IBRAQ",name:"Coffret Tobacco — 9 parfums",type:"Coffret",
 price:80,image:"ibraq-coffret-tobacco.webp",
 description:"Neuf fragrances de 20 ml à découvrir, chacune inspirée d'un univers du tabac à travers différentes destinations.",
 volume:"9 × 20 ml"
 }
-
 ];
 
 /* ================= STOCKS ================= */
-
 const stocks = Object.fromEntries(products.map(p => [p.name, 0]));
 
-// REEF : 2 exemplaires de chaque parfum
 [
 "Sea Or","Coral Bloom","Zahwah","Summer Pink","33 White",
 "Pearl Musk","Pure Fruity","Pure Musk","Violet Musk",
 "Princess Reef","Bluest","Aurum","Veridian"
 ].forEach(name => stocks[name] = 2);
 
-// Coffrets REEF : 4 exemplaires chacun
 stocks["Coffret Violet Musk"] = 4;
 stocks["Coffret Pearl Musk"] = 4;
 
-// Maison Fragranza : 1 exemplaire de chaque référence
 [
 "Rosa Vento","Santal Gourmand","Fragamour",
 "BLVD Haussmann","Cœur Blanc"
 ].forEach(name => stocks[name] = 1);
 
-// Lattafa
 stocks["Art of Universe"] = 0;
 stocks["Coffret Art of Universe"] = 2;
-
-// Paris Corner
 stocks["Taskeen Lactéa Divina"] = 6;
-
-// Ibraq
 stocks["Coffret Tobacco — 9 parfums"] = 2;
 
-
 /* ================= PRÉSENTATION DES MAISONS ================= */
-
 const histories = {
-"REEF": "Née en Arabie saoudite, REEF célèbre l'art de la parfumerie orientale. La maison associe les traditions olfactives arabes à une vision moderne et raffinée. Ses créations incarnent élégance, caractère et authenticité.",
-
-"MAISON FRAGRANZA": "Fondée à Paris en 2024, Maison Fragranza réinvente la parfumerie de niche. Ses créations unisexes, façonnées en France, allient savoir-faire, modernité et élégance. Chaque fragrance possède sa propre identité.",
-
-"PARIS CORNER": "Née à Dubaï, Paris Corner puise son inspiration dans la richesse de la parfumerie orientale. Depuis près de 30 ans, la maison explore des accords audacieux et contemporains. Son ambition : rendre le parfum accessible sans oublier le caractère.",
-
-"LATTAFA": "Fondée dans les années 1980, Lattafa est une maison familiale émiratie. Elle associe l'héritage de la parfumerie orientale à des créations modernes et audacieuses. Aujourd'hui, ses fragrances séduisent les amateurs de parfum dans le monde entier.",
-
-"IBRAQ": "Héritière d'une histoire familiale commencée à La Mecque en 1929, IBRAQ puise ses racines dans la tradition du parfum oriental. Oud, ambre et savoir-faire familial composent son univers. Une maison qui fait dialoguer héritage et modernité."
+"REEF":"Née en Arabie saoudite, REEF célèbre l'art de la parfumerie orientale. La maison associe les traditions olfactives arabes à une vision moderne et raffinée. Ses créations incarnent élégance, caractère et authenticité.",
+"MAISON FRAGRANZA":"Fondée à Paris en 2024, Maison Fragranza réinvente la parfumerie de niche. Ses créations unisexes, façonnées en France, allient savoir-faire, modernité et élégance. Chaque fragrance possède sa propre identité.",
+"PARIS CORNER":"Née à Dubaï, Paris Corner puise son inspiration dans la richesse de la parfumerie orientale. Depuis près de 30 ans, la maison explore des accords audacieux et contemporains. Son ambition : rendre le parfum accessible sans oublier le caractère.",
+"LATTAFA":"Fondée dans les années 1980, Lattafa est une maison familiale émiratie. Elle associe l'héritage de la parfumerie orientale à des créations modernes et audacieuses. Aujourd'hui, ses fragrances séduisent les amateurs de parfum dans le monde entier.",
+"IBRAQ":"Héritière d'une histoire familiale commencée à La Mecque en 1929, IBRAQ puise ses racines dans la tradition du parfum oriental. Oud, ambre et savoir-faire familial composent son univers. Une maison qui fait dialoguer héritage et modernité."
 };
 
-
 /* ================= FILTRES ================= */
-
-// Le filtre COFFRETS affiche les coffrets de toutes les marques.
-// Chaque coffret conserve son stock unique.
-const brands = [
-"TOUT",
-"REEF",
-"MAISON FRAGRANZA",
-"PARIS CORNER",
-"LATTAFA",
-"IBRAQ",
-"COFFRETS"
-];
-
+const brands = ["TOUT","REEF","MAISON FRAGRANZA","PARIS CORNER","LATTAFA","IBRAQ","COFFRETS"];
 let selected = "TOUT";
 
 function renderFilters(){
   document.getElementById("filters").innerHTML = brands.map(b =>
-    `<button type="button"
-      class="${selected===b?'active':''}"
-      data-brand="${b}">${b}</button>`
+    `<button type="button" class="${selected===b?'active':''}" data-brand="${b}">${b}</button>`
   ).join("");
 
   document.querySelectorAll("#filters button").forEach(btn =>
@@ -403,15 +371,10 @@ function renderFilters(){
   );
 }
 
-
-/* ================= TEXTE DE LA MAISON ================= */
-
 function renderStory(){
   const box = document.getElementById("houseStory");
-
   if(histories[selected]){
-    box.innerHTML =
-      `<strong>${selected}</strong>${histories[selected]}`;
+    box.innerHTML = `<strong>${selected}</strong>${histories[selected]}`;
     box.classList.add("visible");
   } else {
     box.innerHTML = "";
@@ -419,11 +382,8 @@ function renderStory(){
   }
 }
 
-
 /* ================= AFFICHAGE DES PRODUITS ================= */
-
 function renderProducts(){
-
   const shown = products.filter(p => {
     if(selected === "TOUT") return true;
     if(selected === "COFFRETS") return p.type === "Coffret";
@@ -431,32 +391,23 @@ function renderProducts(){
   });
 
   document.getElementById("products").innerHTML = shown.map(p => {
-
     const stock = stocks[p.name] ?? 0;
-
     const price = `${p.price} €`;
-
-    const old = p.old
-      ? `<span class="old-price">${p.old} €</span>`
-      : "";
+    const old = p.old ? `<span class="old-price">${p.old} €</span>` : "";
 
     const imageReady = p.image && !p.image.startsWith("A_REMPLACER");
-
     const image = imageReady
       ? `<img src="${p.image}" alt="${p.name}" loading="lazy">`
       : `<div class="no-photo">PHOTO EN COURS D'AJOUT</div>`;
 
     const notes = p.notes
-      ? `<div class="notes">${p.notes}</div>`
+      ? `<div class="notes"><span class="notes-label">NOTES OLFACTIVES</span>${p.notes}</div>`
       : "";
 
-    const volume = p.volume
-      ? `<div class="volume">${p.volume}</div>`
-      : "";
+    const volume = p.volume ? `<div class="volume">${p.volume}</div>` : "";
 
     let stockText = "";
     let stockClass = "";
-
     if(stock === 0){
       stockText = "Rupture de stock";
       stockClass = "out";
@@ -470,25 +421,18 @@ function renderProducts(){
     const message = encodeURIComponent(
       `Bonjour SCENTORA, je souhaite commander : ${p.name} (${price}).`
     );
-
     const canOrder = stock > 0;
 
     return `
       <article class="card">
         <div class="photo">${image}</div>
-
         <div class="brand">${p.brand}</div>
         <div class="name">${p.name}</div>
-
-        <div class="description">${p.description}</div>
-
+        <div class="description">${p.description || ""}</div>
         ${notes}
         ${volume}
-
         <div class="price">${old}${price}</div>
-
         <div class="stock ${stockClass}">${stockText}</div>
-
         <a class="order ${canOrder ? "" : "disabled"}"
           ${canOrder
             ? `href="https://wa.me/${WHATSAPP}?text=${message}" target="_blank" rel="noopener"`
@@ -504,7 +448,6 @@ function renderProducts(){
 renderFilters();
 renderStory();
 renderProducts();
-
 </script>
 </body>
 </html>
