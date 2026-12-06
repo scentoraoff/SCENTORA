@@ -1559,6 +1559,137 @@ renderStory();
 renderProducts();
 
 </script>
+<!-- SCENTORA - ESPACE ADMIN -->
+<style>
+#adminAccess{position:fixed;bottom:18px;right:18px;z-index:9999;background:#c9a45c;color:#111;border:0;border-radius:30px;padding:13px 20px;font-weight:bold}
+#adminPanel{display:none;position:fixed;inset:0;z-index:10000;background:#111;color:#fff;padding:22px;overflow:auto;font-family:Arial}
+#adminPanel input{background:#222;color:white;border:1px solid #555;padding:10px;border-radius:8px;width:100%;margin:6px 0}
+#adminPanel button{background:#c9a45c;color:#111;border:0;padding:10px 14px;border-radius:8px;margin:6px 3px;font-weight:bold}
+.adminProduct{border:1px solid #444;padding:12px;margin:12px 0;border-radius:10px}
+</style>
 
+<button id="adminAccess">ADMIN SCENTORA</button>
+
+<div id="adminPanel">
+  <h2>SCENTORA — Administration</h2>
+
+  <div id="adminLogin">
+    <p>Connexion administrateur</p>
+    <input id="adminEmail" type="email" value="Scentoraprivate@gmail.com" placeholder="Email">
+    <input id="adminPassword" type="password" placeholder="Mot de passe">
+    <button id="adminLoginBtn">Se connecter</button>
+  </div>
+
+  <div id="adminContent" style="display:none">
+    <button id="adminRefresh">Actualiser les produits</button>
+    <button id="adminLogout">Déconnexion</button>
+    <div id="adminProducts"></div>
+  </div>
+
+  <button id="adminClose">Fermer</button>
+</div>
+
+<script>
+(() => {
+  const panel = document.getElementById("adminPanel");
+  const login = document.getElementById("adminLogin");
+  const content = document.getElementById("adminContent");
+  const productsBox = document.getElementById("adminProducts");
+
+  document.getElementById("adminAccess").onclick = () => {
+    panel.style.display = "block";
+  };
+
+  document.getElementById("adminClose").onclick = () => {
+    panel.style.display = "none";
+  };
+
+  async function loadProducts() {
+    productsBox.innerHTML = "Chargement...";
+
+    const { data, error } = await supabaseClient
+      .from("products")
+      .select("id,name,price,stock")
+      .order("name");
+
+    if (error) {
+      productsBox.innerHTML = "Erreur : " + error.message;
+      return;
+    }
+
+    productsBox.innerHTML = "";
+
+    data.forEach(product => {
+      const item = document.createElement("div");
+      item.className = "adminProduct";
+
+      const title = document.createElement("h3");
+      title.textContent = product.name;
+
+      const price = document.createElement("input");
+      price.type = "number";
+      price.step = "0.01";
+      price.value = product.price;
+      price.placeholder = "Prix";
+
+      const stock = document.createElement("input");
+      stock.type = "number";
+      stock.step = "1";
+      stock.value = product.stock;
+      stock.placeholder = "Stock";
+
+      const save = document.createElement("button");
+      save.textContent = "Enregistrer";
+
+      save.onclick = async () => {
+        const { error } = await supabaseClient
+          .from("products")
+          .update({
+            price: Number(price.value),
+            stock: Number(stock.value)
+          })
+          .eq("id", product.id);
+
+        if (error) {
+          alert("Erreur : " + error.message);
+        } else {
+          alert(product.name + " mis à jour !");
+        }
+      };
+
+      item.append(title, price, stock, save);
+      productsBox.appendChild(item);
+    });
+  }
+
+  document.getElementById("adminLoginBtn").onclick = async () => {
+    const email = document.getElementById("adminEmail").value;
+    const password = document.getElementById("adminPassword").value;
+
+    const { error } = await supabaseClient.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      alert("Connexion impossible : " + error.message);
+      return;
+    }
+
+    login.style.display = "none";
+    content.style.display = "block";
+    loadProducts();
+  };
+
+  document.getElementById("adminRefresh").onclick = loadProducts;
+
+  document.getElementById("adminLogout").onclick = async () => {
+    await supabaseClient.auth.signOut();
+    content.style.display = "none";
+    login.style.display = "block";
+    document.getElementById("adminPassword").value = "";
+  };
+})();
+</script>
 </body>
 </html>
