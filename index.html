@@ -1,147 +1,161 @@
 
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#10100f">
-<title>SCENTORA | Parfumerie de niche</title>
-<meta name="description" content="Découvrez la sélection de parfums SCENTORA.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCENTORA — L'élégance se porte</title>
+<meta name="description" content="Découvrez la sélection de parfums SCENTORA. Des fragrances de caractère, une élégance qui laisse une empreinte.">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#10100f;color:#f5f0e7;font-family:Georgia,serif}
-header{text-align:center;padding:30px 15px;border-bottom:1px solid #806c48}
-.logo{font-size:35px;letter-spacing:8px;color:#d5bb86}
-.tagline{font-size:11px;letter-spacing:4px;margin-top:12px;color:#b9a783}
-nav{display:flex;justify-content:center;gap:25px;padding:18px}
-nav a{color:#d5bb86;text-decoration:none;font-size:13px}
-.hero{text-align:center;padding:85px 20px 75px;background:linear-gradient(140deg,#191814,#292318,#10100f)}
-.hero small{color:#d5bb86;letter-spacing:4px}
-.hero h1{font-size:42px;font-weight:normal;margin:22px 0}
-.hero p{color:#c4bba9;font-size:14px;line-height:1.8}
-.gold{color:#d5bb86}
-.section{padding:55px 18px;max-width:1100px;margin:auto}
-.section-title{text-align:center;margin-bottom:35px}
-.section-title h2{font-size:27px;font-weight:normal}
-.section-title p{color:#a99a7c;font-size:12px;margin-top:12px}
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
-.product{background:#191816;border:1px solid #3c3324;padding:12px}
-.product img{width:100%;height:180px;object-fit:contain;background:#22201b}
-.product h3{font-size:16px;font-weight:normal;margin:15px 0 8px}
-.price{color:#d5bb86;font-size:19px}
-.stock{font-family:Arial,sans-serif;font-size:11px;margin:12px 0;color:#a8c69c}
-.stock.out{color:#d58b80}
-.order{display:block;text-align:center;background:#c9ae78;color:#17140f;padding:12px;text-decoration:none;font-family:Arial,sans-serif;font-size:12px;margin-top:12px}
-.order.disabled{background:#39342c;color:#aaa;pointer-events:none}
-.empty{text-align:center;padding:30px;color:#b9a783;line-height:1.8}
-.about{text-align:center;background:#191816;padding:50px 25px;line-height:2;color:#c5bba8}
-footer{text-align:center;padding:30px 15px;color:#a99a7c;font-size:11px;letter-spacing:2px;border-top:1px solid #493c29}
-@media(min-width:650px){
-.products{grid-template-columns:repeat(3,minmax(0,1fr))}
-.product img{height:240px}
-.hero h1{font-size:58px}
+:root {
+  --black:#10100f;
+  --gold:#c8a96b;
+  --cream:#f4efe6;
+  --muted:#a9a092;
 }
+*{box-sizing:border-box}
+body{margin:0;background:var(--black);color:var(--cream);
+font-family:Georgia,'Times New Roman',serif}
+header{padding:24px 18px;text-align:center;border-bottom:1px solid #443a29}
+.logo{font-size:35px;letter-spacing:9px;color:var(--gold)}
+.tagline{font-size:12px;letter-spacing:3px;margin-top:9px;color:#ddd}
+.hero{padding:65px 22px 55px;text-align:center;background:linear-gradient(#171612,#10100f)}
+.hero small{color:var(--gold);letter-spacing:4px}
+.hero h1{font-size:38px;font-weight:400;margin:20px 0}
+.hero p{color:#c6beb1;line-height:1.8;max-width:500px;margin:auto}
+.section{padding:35px 17px}
+.section h2{text-align:center;color:var(--gold);font-size:25px;font-weight:400;letter-spacing:3px}
+.intro{text-align:center;color:var(--muted);font:13px Arial;margin-bottom:28px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:5px 0 20px}
+.filters button{white-space:nowrap;background:transparent;color:var(--gold);border:1px solid #705c38;padding:10px 15px;border-radius:30px}
+.filters button.active{background:var(--gold);color:#17130d}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.card{background:#1b1a17;border:1px solid #393125;padding:10px;display:flex;flex-direction:column}
+.photo{width:100%;aspect-ratio:1/1;background:#25221c;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover}
+.no-photo{color:#93866d;text-align:center;font:11px Arial;padding:12px}
+.brand{font:10px Arial;letter-spacing:2px;color:var(--gold);margin-top:13px}
+.name{font-size:17px;margin:7px 0;min-height:40px}
+.description{font:12px/1.6 Arial;color:#c1b9ad;flex:1}
+.notes{font:11px/1.5 Arial;color:#a89c87;margin-top:9px}
+.volume{font:11px Arial;color:#b9a77f;margin-top:8px}
+.price{margin-top:13px;color:var(--gold);font-size:19px}
+.old-price{font:12px Arial;color:#8f877b;text-decoration:line-through;margin-right:7px}
+.stock{font:11px Arial;color:#b7aa91;margin:9px 0}
+.order{display:block;text-align:center;background:var(--gold);color:#17130d;text-decoration:none;padding:11px 5px;font:12px Arial;font-weight:bold;margin-top:auto}
+.order.disabled{background:#514b40;color:#c3b9a8;pointer-events:none}
+footer{text-align:center;border-top:1px solid #443a29;padding:35px 15px;color:#a99d88;font:12px/1.8 Arial}
+footer strong{color:var(--gold);letter-spacing:4px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero h1{font-size:52px}.section{max-width:1150px;margin:auto}}
 </style>
 </head>
 <body>
-
 <header>
-<div class="logo">SCENTORA</div>
-<div class="tagline">L'ÉLÉGANCE SE PORTE</div>
+  <div class="logo">SCENTORA</div>
+  <div class="tagline">L'ÉLÉGANCE SE PORTE</div>
 </header>
 
-<nav>
-<a href="#accueil">ACCUEIL</a>
-<a href="#catalogue">COLLECTION</a>
-<a href="#contact">CONTACT</a>
-</nav>
-
-<section class="hero" id="accueil">
-<small>PARFUMERIE DE NICHE</small>
-<h1>Plus qu'un parfum,<br><span class="gold">une présence.</span></h1>
-<p>Découvrez une sélection de fragrances<br>
-choisies pour leur caractère et leur élégance.</p>
+<section class="hero">
+  <small>COLLECTIONS & FRAGRANCES</small>
+  <h1>Plus qu'un parfum,<br>une présence.</h1>
+  <p>Découvrez une sélection de fragrances choisies pour leur caractère, leur élégance et l'empreinte qu'elles laissent derrière elles.</p>
 </section>
 
-<section class="section" id="catalogue">
-<div class="section-title">
-<h2>Notre collection</h2>
-<p>DES FRAGRANCES QUI ONT UNE SIGNATURE</p>
-</div>
-<div class="products" id="products"></div>
-</section>
-
-<section class="about" id="contact">
-<h2 class="gold">SCENTORA</h2>
-<p>Une sélection de parfums pour celles et ceux<br>
-qui souhaitent laisser une empreinte.</p>
-<p style="margin-top:20px">Pour toute commande ou information,<br>
-contactez-nous directement.</p>
-<a class="order" style="max-width:260px;margin:20px auto"
-href="https://wa.me/33752894078?text=Bonjour%20SCENTORA%2C%20je%20souhaite%20commander."
-target="_blank">COMMANDER SUR WHATSAPP</a>
-</section>
+<main class="section">
+  <h2>NOTRE SÉLECTION</h2>
+  <p class="intro">Des parfums pour révéler votre signature.</p>
+  <nav class="filters" id="filters"></nav>
+  <div class="grid" id="products"></div>
+</main>
 
 <footer>
-SCENTORA © 2026 — L'ÉLÉGANCE SE PORTE
+  <strong>SCENTORA</strong><br>
+  L'élégance se porte.<br>
+  Commandes et renseignements sur WhatsApp.
 </footer>
 
 <script>
-// AJOUTE TES PARFUMS ICI
-// stock = quantité réellement disponible
-// image = lien vers la photo du parfum
+const WHATSAPP = "33752894078";
 
-const products = [];
+// Les stocks seront renseignés ensemble avant la mise en vente.
+// Les chemins d'images seront associés aux vrais fichiers GitHub.
+const products = [
+  // REEF — 13 parfums individuels
+  {brand:"REEF",name:"Sea Or",volume:"100 ml",price:60,old:80,image:"A_REMPLACER_SEA_OR",description:"Une fragrance lumineuse et raffinée, où les agrumes pétillants rencontrent un cœur floral délicat. Une signature douce et élégante qui accompagne chaque instant.",notes:"Mandarine • Bergamote • Fleur blanche • Vanille • Musc"},
+  {brand:"REEF",name:"Coral Bloom",volume:"100 ml",price:60,old:80,image:"A_REMPLACER_CORAL_BLOOM",description:"Une composition délicate et enveloppante. La fraîcheur des fleurs blanches s'unit à la douceur de la vanille pour une présence subtile et séduisante.",notes:"Musc blanc • Fleur d'oranger • Vanille"},
+  {brand:"REEF",name:"Zahwah",volume:"100 ml",price:60,old:80,image:"A_REMPLACER_ZAHWAH",description:"Une fragrance de caractère, riche et sophistiquée. Les notes épicées et florales s'entrelacent avec une base chaleureuse et précieuse.",notes:"Lavande • Noisette • Safran • Rose • Jasmin • Vanille • Ambre"},
+  {brand:"REEF",name:"Summer Pink",volume:"100 ml",price:60,old:80,image:"A_REMPLACER_SUMMER_PINK",description:"Une fragrance délicate et solaire. La poire apporte une touche fruitée lumineuse, sublimée par un fond ambré et boisé.",notes:"Poire • Ambre • Bois de santal"},
+  {brand:"REEF",name:"33 White",volume:"100 ml",price:60,old:80,image:"A_REMPLACER_33_WHITE",description:"Une création affirmée où les fruits rencontrent la profondeur du safran et la noblesse du oud. Une signature qui ne passe pas inaperçue.",notes:"Fruits rouges • Safran • Oud"},
+  {brand:"REEF",name:"Pearl Musk",volume:"100 ml",price:60,old:80,image:"A_REMPLACER_PEARL_MUSK",description:"Une fragrance douce et enveloppante, à la fois chaleureuse et élégante. Une composition gourmande qui laisse un sillage réconfortant.",notes:"Fleur d'oranger • Cannelle • Musc • Ambre • Praliné"},
+  {brand:"REEF",name:"Pure Fruity",volume:"150 ml",price:60,old:90,image:"A_REMPLACER_PURE_FRUITY",description:"Un accord fruité éclatant qui dévoile progressivement un cœur floral lumineux. Une fragrance généreuse, équilibrée par un fond doux et chaleureux.",notes:"Agrumes • Fruits rouges • Fruits exotiques • Jasmin • Musc blanc"},
+  {brand:"REEF",name:"Pure Musk",volume:"150 ml",price:60,old:90,image:"A_REMPLACER_PURE_MUSK",description:"Une fragrance tout en douceur, construite autour d'un musc pur et réconfortant. Une présence délicate pour celles et ceux qui aiment les sillages subtils.",notes:"Fruit de la passion • Osmanthus* • Musc"},
+  {brand:"REEF",name:"Violet Musk",volume:"100 ml",price:60,old:80,image:"A_REMPLACER_VIOLET_MUSK",description:"Un parfum aux accents boisés et musqués, élégant et enveloppant. Une signature moderne qui joue sur la douceur et la profondeur.",notes:"Cashmeran • Notes boisées • Musc • Ambroxan"},
+  {brand:"REEF",name:"Princess Reef",volume:"100 ml",price:60,old:80,image:"A_REMPLACER_PRINCESS_REEF",description:"Une composition féminine et lumineuse où les fruits délicats rencontrent un bouquet floral raffiné. Le fond musqué prolonge son élégance.",notes:"Litchi • Poire • Bergamote • Rose • Pivoine • Musc blanc"},
+  {brand:"REEF",name:"Bluest",volume:"150 ml",price:60,old:90,image:"A_REMPLACER_BLUEST",description:"Une fragrance élégante et singulière, où la fraîcheur aromatique de la cardamome rencontre la noblesse de l'iris et la chaleur de l'ambre.",notes:"Cardamome • Iris • Ambre"},
+  {brand:"REEF",name:"Aurum",volume:"150 ml",price:60,old:90,image:"A_REMPLACER_AURUM",description:"Une ouverture fruitée et généreuse évolue vers un cœur floral gourmand. Une fragrance chaleureuse, pensée pour laisser une impression mémorable.",notes:"Ananas • Pomme • Fraise • Jasmin • Caramel • Cèdre"},
+  {brand:"REEF",name:"Veridian",volume:"150 ml",price:60,old:90,image:"A_REMPLACER_VERIDIAN",description:"Une composition raffinée aux contrastes délicats. Les notes lumineuses et florales se fondent dans un sillage doux, vanillé et ambré.",notes:"Encens • Fleur d'amandier • Clémentine • Jasmin • Pivoine • Vanille"},
 
-const container = document.getElementById("products");
+  // COFFRETS REEF
+  {brand:"REEF",name:"Coffret Violet Musk",type:"Coffret",price:80,old:120,image:"A_REMPLACER_COFFRET_VIOLET_MUSK",description:"Offrez ou découvrez l'univers Violet Musk dans un coffret élégant. Une belle attention pour les amateurs de fragrances raffinées."},
+  {brand:"REEF",name:"Coffret Pearl Musk",type:"Coffret",price:80,old:120,image:"A_REMPLACER_COFFRET_PEARL_MUSK",description:"Un coffret à offrir ou à s'offrir, autour de l'univers doux et enveloppant de Pearl Musk."},
 
-function displayProducts(){
-container.innerHTML = "";
+  // MAISON FRAGRANZA
+  {brand:"MAISON FRAGRANZA",name:"Rosa Vento",image:"A_REMPLACER_ROSA_VENTO",description:"Une création de caractère signée Maison Fragranza. Découvrez une fragrance qui affirme votre personnalité et accompagne votre présence."},
+  {brand:"MAISON FRAGRANZA",name:"Santal Gourmand",image:"A_REMPLACER_SANTAL_GOURMAND",description:"Une invitation à découvrir un univers chaleureux et gourmand. Une fragrance au nom évocateur, pensée pour les amateurs de parfums de caractère."},
+  {brand:"MAISON FRAGRANZA",name:"Fragamour",image:"A_REMPLACER_FRAGAMOUR",description:"Une fragrance qui porte bien son nom : une invitation à laisser une empreinte élégante et inoubliable."},
+  {brand:"MAISON FRAGRANZA",name:"BLVD Haussmann",image:"A_REMPLACER_BLVD_HAUSSMANN",description:"Une création inspirée par l'élégance et le raffinement. Une signature à découvrir pour affirmer son style."},
+  {brand:"MAISON FRAGRANZA",name:"Cœur Blanc",image:"A_REMPLACER_COEUR_BLANC",description:"Une fragrance au nom délicat, pensée pour celles et ceux qui apprécient les signatures élégantes et lumineuses."},
 
-if(products.length === 0){
-container.innerHTML = `
-<div class="empty" style="grid-column:1/-1">
-Notre collection arrive bientôt.<br>
-Retrouvez prochainement nos fragrances SCENTORA.
-</div>`;
-return;
+  // LATTAFA
+  {brand:"LATTAFA",name:"Art of Universe",image:"A_REMPLACER_ART_OF_UNIVERSE",description:"Une création Lattafa à découvrir pour son univers singulier. Une fragrance qui attire la curiosité et affirme une vraie personnalité."},
+  {brand:"LATTAFA",name:"Coffret Art of Universe",type:"Coffret",image:"A_REMPLACER_COFFRET_ART_OF_UNIVERSE",description:"Retrouvez Art of Universe dans sa présentation coffret, une belle idée pour offrir ou se faire plaisir."},
+
+  // PARIS CORNER
+  {brand:"PARIS CORNER",name:"Taskeen Lactéa Divina",image:"A_REMPLACER_LACTEA_DIVINA",description:"Une composition gourmande et enveloppante. Le cacao et l'encens ouvrent la fragrance, avant un cœur floral et un fond crémeux de lait, vanille et tonka.",notes:"Cacao • Encens • Jasmin • Tubéreuse • Lait • Vanille • Tonka"},
+
+  // IBRAQ
+  {brand:"IBRAQ",name:"Coffret Tobacco — 9 parfums",type:"Coffret",image:"A_REMPLACER_IBRAQ_TOBACCO",description:"Un coffret découverte composé de neuf fragrances de 20 ml, chacune inspirée d'un univers du tabac à travers différentes destinations. Une collection à explorer et à offrir.",volume:"9 × 20 ml"}
+];
+
+const brands = ["TOUT",...new Set(products.map(p=>p.brand))];
+let selected = "TOUT";
+
+function renderFilters(){
+  document.getElementById("filters").innerHTML = brands.map(b =>
+    `<button class="${selected===b?'active':''}" onclick="selectBrand('${b.replace(/'/g,"\\'")}')">${b}</button>`
+  ).join("");
 }
+function selectBrand(b){selected=b;renderFilters();renderProducts();}
 
-products.forEach(p => {
-const available = p.stock > 0;
-const card = document.createElement("article");
-card.className = "product";
-
-const img = document.createElement("img");
-img.src = p.image || "";
-img.alt = p.name;
-if(!p.image) img.style.display = "none";
-
-const name = document.createElement("h3");
-name.textContent = p.name;
-
-const price = document.createElement("div");
-price.className = "price";
-price.textContent = p.price + " €";
-
-const stock = document.createElement("div");
-stock.className = "stock" + (available ? "" : " out");
-stock.textContent = available ? "● En stock : " + p.stock : "● Rupture de stock";
-
-const link = document.createElement("a");
-link.className = "order" + (available ? "" : " disabled");
-link.textContent = available ? "COMMANDER" : "INDISPONIBLE";
-link.href = available
-? "https://wa.me/33752894078?text=" + encodeURIComponent("Bonjour SCENTORA, je souhaite commander : " + p.name)
-: "#";
-
-card.append(img,name,price,stock,link);
-container.appendChild(card);
-});
+function renderProducts(){
+  const shown=products.filter(p=>selected==="TOUT"||p.brand===selected);
+  document.getElementById("products").innerHTML=shown.map(p=>{
+    const price=p.price ? `${p.price} €` : "Prix à venir";
+    const old=p.old ? `<span class="old-price">${p.old} €</span>` : "";
+    const imageReady=p.image && !p.image.startsWith("A_REMPLACER");
+    const image=imageReady
+      ? `<img src="${p.image}" alt="${p.name}" loading="lazy">`
+      : `<div class="no-photo">PHOTO DU PRODUIT<br>À AJOUTER</div>`;
+    const notes=p.notes?`<div class="notes">${p.notes}</div>`:"";
+    const volume=p.volume?`<div class="volume">${p.volume}</div>`:"";
+    const stockText="Stock à renseigner";
+    const message=encodeURIComponent(`Bonjour SCENTORA, je souhaite commander : ${p.name}.`);
+    const canOrder=!!p.price;
+    return `<article class="card">
+      <div class="photo">${image}</div>
+      <div class="brand">${p.brand}</div>
+      <div class="name">${p.name}</div>
+      <div class="description">${p.description}</div>
+      ${notes}${volume}
+      <div class="price">${old}${price}</div>
+      <div class="stock">${stockText}</div>
+      <a class="order ${canOrder?'':'disabled'}" ${canOrder?`href="https://wa.me/${WHATSAPP}?text=${message}" target="_blank"`:""}>${canOrder?"COMMANDER SUR WHATSAPP":"BIENTÔT DISPONIBLE"}</a>
+    </article>`;
+  }).join("");
 }
-
-displayProducts();
+renderFilters();
+renderProducts();
 </script>
-
 </body>
 </html>
