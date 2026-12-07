@@ -230,6 +230,25 @@ linear-gradient(115deg,transparent 46%,#bdb7ad 46.15%,transparent 46.4%)}
 @keyframes introReveal{to{opacity:1;transform:none}}@keyframes ruleReveal{to{width:180px}}@keyframes fadeIn{to{opacity:1}}
 </style>
 
+
+<!-- Fenêtre promotionnelle SCENTORA : affichée à chaque nouvelle visite jusqu'au 2 janvier 2027 -->
+<div id="promoPopup" class="promo-popup" aria-hidden="true">
+  <div class="promo-popup-backdrop" data-promo-close></div>
+  <div class="promo-popup-card" role="dialog" aria-modal="true" aria-label="Promotion SCENTORA">
+    <button type="button" class="promo-popup-close" id="promoPopupClose" aria-label="Fermer la promotion">×</button>
+    <img src="promotion-scentora.png" alt="Promotion SCENTORA — fête de fin d'année, jusqu'au 2 janvier 2027">
+  </div>
+</div>
+<style>
+.promo-popup{position:fixed;inset:0;z-index:18000;display:none;align-items:center;justify-content:center;padding:18px}
+.promo-popup.open{display:flex}
+.promo-popup-backdrop{position:absolute;inset:0;background:rgba(12,10,7,.76);backdrop-filter:blur(3px)}
+.promo-popup-card{position:relative;z-index:1;width:min(88vw,460px);max-height:88vh;display:flex;justify-content:center;align-items:center}
+.promo-popup-card img{display:block;max-width:100%;max-height:86vh;width:auto;height:auto;object-fit:contain;border-radius:4px;box-shadow:0 18px 70px #0008}
+.promo-popup-close{position:absolute;z-index:2;right:-10px;top:-10px;width:38px;height:38px;border:1px solid #c6a45e;border-radius:50%;background:#fbfaf6;color:#74551f;font:30px/1 Arial,sans-serif;cursor:pointer;box-shadow:0 3px 14px #0004}
+@media(max-width:480px){.promo-popup{padding:14px}.promo-popup-card{width:min(90vw,420px)}.promo-popup-close{right:-5px;top:-5px}}
+</style>
+
 <div class="topline"></div>
 <header>
   <button class="menu-button" id="openMenu" aria-label="Ouvrir le menu">☰ MENU</button>
@@ -340,7 +359,7 @@ stocks["Coffret Tobacco — 9 parfums"] = 2;
 async function syncProductsFromSupabase(){
   const { data, error } = await supabaseClient
     .from("products")
-    .select("name,price,stock");
+    .select("name,price,stock,old_price");
 
   if(error){
     console.warn("Synchronisation Supabase impossible :", error.message);
@@ -353,6 +372,10 @@ async function syncProductsFromSupabase(){
     stocks[product.name] = Number(row.stock ?? 0);
     if(row.price !== null && row.price !== undefined){
       product.price = Number(row.price);
+    }
+    // NULL = valeur d'origine du site ; 0 = promo volontairement supprimée depuis l'admin.
+    if(row.old_price !== null && row.old_price !== undefined && row.old_price !== ""){
+      product.old = Number(row.old_price) > 0 ? Number(row.old_price) : null;
     }
   });
 
@@ -434,6 +457,26 @@ backtop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}))
 renderFilters();renderStory();renderProducts();
 syncProductsFromSupabase();
 
+// Fenêtre promo : une fois par visite (session du navigateur), jusqu'au 2 janvier 2027 inclus.
+function showPromoIfEligible(){
+  const cutoff = new Date('2027-01-03T00:00:00+01:00').getTime();
+  if(Date.now() >= cutoff) return;
+  if(sessionStorage.getItem('scentora_promo_seen_2027')) return;
+  const popup=document.getElementById('promoPopup');
+  if(!popup) return;
+  sessionStorage.setItem('scentora_promo_seen_2027','1');
+  popup.classList.add('open');
+  popup.setAttribute('aria-hidden','false');
+}
+function closePromoPopup(){
+  const popup=document.getElementById('promoPopup');
+  if(!popup) return;
+  popup.classList.remove('open');
+  popup.setAttribute('aria-hidden','true');
+}
+document.getElementById('promoPopupClose').addEventListener('click',closePromoPopup);
+document.querySelectorAll('[data-promo-close]').forEach(el=>el.addEventListener('click',closePromoPopup));
+
 // Introduction silencieuse : bouton Entrer et fermeture automatique.
 (() => {
   const screen=document.getElementById('introScreen');
@@ -443,7 +486,7 @@ syncProductsFromSupabase();
     if(finished)return;
     finished=true;
     screen.classList.add('done');
-    setTimeout(()=>screen.remove(),1100);
+    setTimeout(()=>{screen.remove();showPromoIfEligible();},1100);
   }
   setTimeout(finish,4200);
   skip.addEventListener('click',finish);
@@ -513,6 +556,11 @@ renderCart();
 #adminPanel input{background:#222;color:white;border:1px solid #555;padding:10px;border-radius:8px;width:100%;margin:6px 0}
 #adminPanel button{background:#c9a45c;color:#111;border:0;padding:10px 14px;border-radius:8px;margin:6px 3px;font-weight:bold;cursor:pointer}
 .adminProduct{border:1px solid #444;padding:12px;margin:12px 0;border-radius:10px}
+.adminProductFields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.adminField{display:block;color:#d9c18d;font-size:10px;font-weight:bold;letter-spacing:1px}
+#adminPanel .adminField input{box-sizing:border-box;margin-top:7px}
+@media(max-width:620px){.adminProductFields{grid-template-columns:1fr}}
+
 </style>
 <button id="adminAccess" type="button">ADMIN SCENTORA</button>
 <div id="adminPanel">
@@ -541,27 +589,37 @@ renderCart();
 
   async function loadProducts(){
     productsBox.innerHTML="Chargement...";
-    const {data,error}=await supabaseClient.from("products").select("id,name,price,stock").order("name");
+    const {data,error}=await supabaseClient.from("products").select("id,name,price,stock,old_price").order("name");
     if(error){productsBox.textContent="Erreur : "+error.message;return;}
     productsBox.innerHTML="";
     (data||[]).forEach(product=>{
       const item=document.createElement("div");item.className="adminProduct";
       const title=document.createElement("h3");title.textContent=product.name;
-      const price=document.createElement("input");price.type="number";price.step="0.01";price.value=product.price;price.placeholder="Prix";price.setAttribute("aria-label","Prix de "+product.name);
-      const stock=document.createElement("input");stock.type="number";stock.step="1";stock.min="0";stock.value=product.stock;stock.placeholder="Stock";stock.setAttribute("aria-label","Stock de "+product.name);
+      const fields=document.createElement("div");fields.className="adminProductFields";
+      const priceWrap=document.createElement("label");priceWrap.className="adminField";priceWrap.textContent="PRIX DE VENTE (€)";
+      const price=document.createElement("input");price.type="number";price.step="0.01";price.min="0";price.value=product.price??0;price.setAttribute("aria-label","Prix de vente en euros pour "+product.name);priceWrap.appendChild(price);
+      const stockWrap=document.createElement("label");stockWrap.className="adminField";stockWrap.textContent="STOCK (UNITÉS)";
+      const stock=document.createElement("input");stock.type="number";stock.step="1";stock.min="0";stock.value=product.stock??0;stock.setAttribute("aria-label","Stock en unités pour "+product.name);stockWrap.appendChild(stock);
+      const promoWrap=document.createElement("label");promoWrap.className="adminField";promoWrap.textContent="PROMO — ANCIEN PRIX BARRÉ (€)";
+      const sourceProduct=products.find(p=>p.name===product.name);
+      const promo=document.createElement("input");promo.type="number";promo.step="0.01";promo.min="0";promo.placeholder="Vide = aucune promo";promo.value=product.old_price === null || product.old_price === undefined ? (sourceProduct?.old ?? "") : (Number(product.old_price)>0 ? product.old_price : "");promo.setAttribute("aria-label","Ancien prix barré en euros pour "+product.name);promoWrap.appendChild(promo);
+      fields.append(priceWrap,stockWrap,promoWrap);
       const save=document.createElement("button");save.type="button";save.textContent="Enregistrer";
       save.onclick=async()=>{
         const newPrice=Number(price.value),newStock=Number(stock.value);
-        if(!Number.isFinite(newPrice)||newPrice<0||!Number.isInteger(newStock)||newStock<0){alert("Vérifie le prix et le stock saisis.");return;}
+        const promoText=promo.value.trim();
+        // 0 sert de marqueur pour supprimer une promo sans réactiver l'ancien prix codé en dur.
+        const newOldPrice=promoText===""?0:Number(promoText);
+        if(!Number.isFinite(newPrice)||newPrice<0||!Number.isInteger(newStock)||newStock<0||(newOldPrice!==0&&(!Number.isFinite(newOldPrice)||newOldPrice<=newPrice))){alert("Vérifie le prix, le stock et le prix barré. Le prix barré doit être supérieur au prix de vente.");return;}
         save.disabled=true;save.textContent="Enregistrement...";
-        const {error:updateError}=await supabaseClient.from("products").update({price:newPrice,stock:newStock}).eq("id",product.id);
+        const {error:updateError}=await supabaseClient.from("products").update({price:newPrice,stock:newStock,old_price:newOldPrice}).eq("id",product.id);
         save.disabled=false;save.textContent="Enregistrer";
         if(updateError){alert("Erreur : "+updateError.message);return;}
-        product.price=newPrice;product.stock=newStock;
+        product.price=newPrice;product.stock=newStock;product.old_price=newOldPrice;product.old=newOldPrice>0?newOldPrice:null;
         await syncProductsFromSupabase();
         alert(product.name+" mis à jour ! Le site public affichera le nouveau stock.");
       };
-      item.append(title,price,stock,save);productsBox.appendChild(item);
+      item.append(title,fields,save);productsBox.appendChild(item);
     });
   }
 
