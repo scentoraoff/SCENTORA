@@ -51,7 +51,7 @@ header{height:82px;padding:0 clamp(18px,5vw,76px);display:flex;align-items:cente
 .intro{color:var(--muted);font-size:12px;letter-spacing:.5px}
 .filters{display:flex;gap:9px;overflow-x:auto;padding:14px 0 25px;scrollbar-width:none;justify-content:center}
 .filters::-webkit-scrollbar{display:none}
-.filters button{white-space:nowrap;background:transparent;color:#c7b58f;border:1px solid rgba(200,169,107,.35);padding:11px 17px;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:.25s}
+.filter-group-label{flex:0 0 100%;width:100%;text-align:center;font-size:9px;letter-spacing:2px;color:#8e6e37;padding:9px 0 2px;text-transform:uppercase}.filters{flex-wrap:wrap}.filters button{white-space:nowrap;background:transparent;color:#c7b58f;border:1px solid rgba(200,169,107,.35);padding:11px 17px;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:.25s}
 .filters button:hover,.filters button.active{background:var(--gold);color:#100e09;border-color:var(--gold)}
 .house-story{display:none;max-width:760px;margin:0 auto 34px;padding:24px 30px;border:1px solid var(--line);background:linear-gradient(135deg,#100e0a,#080807);text-align:center;color:#c6beb1;font-size:12px;line-height:1.9}
 .house-story.visible{display:block;animation:fade .4s}
@@ -391,14 +391,27 @@ const histories = {
 };
 
 const brands = ["TOUT","REEF","MAISON FRAGRANZA","PARIS CORNER","LATTAFA","IBRAQ","COFFRETS"];
+const genders = ["TOUT","HOMME","FEMME","UNISEX"];
 let selected = "TOUT";
-
+let selectedGender = "TOUT";
+function productGender(p){
+  if(p.name === "Princess Reef" || p.name === "Violet Musk" || p.name === "Coffret Violet Musk") return "FEMME";
+  if(p.name === "Art of Universe" || p.name === "Coffret Art of Universe") return "HOMME";
+  return "UNISEX";
+}
 function renderFilters(){
-  document.getElementById("filters").innerHTML = brands.map(b =>
+  const genderHtml = `<div class="filter-group-label">CATÉGORIES</div>` + genders.map(g =>
+    `<button type="button" class="${selectedGender===g?'active':''}" data-gender="${g}">${g==="TOUT"?"TOUS LES GENRES":g}</button>`
+  ).join("");
+  const brandHtml = `<div class="filter-group-label">MAISONS</div>` + brands.map(b =>
     `<button type="button" class="${selected===b?'active':''}" data-brand="${b}">${b==="TOUT"?"TOUTE LA COLLECTION":b}</button>`
   ).join("");
-  document.querySelectorAll("#filters button").forEach(btn => btn.addEventListener("click", () => {
+  document.getElementById("filters").innerHTML = genderHtml + brandHtml;
+  document.querySelectorAll("#filters [data-brand]").forEach(btn => btn.addEventListener("click", () => {
     selected = btn.dataset.brand; renderFilters(); renderStory(); renderProducts();
+  }));
+  document.querySelectorAll("#filters [data-gender]").forEach(btn => btn.addEventListener("click", () => {
+    selectedGender = btn.dataset.gender; renderFilters(); renderStory(); renderProducts();
   }));
 }
 function renderStory(){
@@ -407,7 +420,10 @@ function renderStory(){
   else{box.innerHTML = "";box.classList.remove("visible");}
 }
 function renderProducts(){
-  const shown = products.filter(p => selected==="TOUT" || (selected==="COFFRETS" ? p.type==="Coffret" : p.brand===selected));
+  const shown = products.filter(p =>
+    (selectedGender === "TOUT" || productGender(p) === selectedGender) &&
+    (selected === "TOUT" || (selected === "COFFRETS" ? p.type === "Coffret" : p.brand === selected))
+  );
   document.getElementById("products").innerHTML = shown.map(p => {
     const stock = stocks[p.name] ?? 0, price = `${p.price} €`;
     const old = p.old ? `<span class="old-price">${p.old} €</span>` : "";
