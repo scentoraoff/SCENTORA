@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -7,1719 +6,550 @@
 <title>SCENTORA — L'élégance se porte</title>
 <meta name="description" content="SCENTORA — Une sélection de parfums de caractère et de coffrets d'exception.">
 <meta name="theme-color" content="#050505">
-
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap');
-
-:root{
-  --black:#050505;
-  --panel:#0d0c0a;
-  --gold:#c8a96b;
-  --gold2:#e8d2a0;
-  --cream:#f4efe6;
-  --muted:#a9a092;
-  --line:rgba(200,169,107,.25);
-}
-
+:root{--black:#050505;--panel:#0d0c0a;--gold:#c8a96b;--gold2:#e8d2a0;--cream:#f4efe6;--muted:#a9a092;--line:rgba(200,169,107,.25)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--black)}
-body{
-  margin:0;
-  background:var(--black);
-  color:var(--cream);
-  font-family:'DM Sans',Arial,sans-serif;
-  overflow-x:hidden;
-}
-
-body:before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:5;
-  opacity:.12;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
-}
-
+body{margin:0;background:var(--black);color:var(--cream);font-family:'DM Sans',Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E")}
 a{color:inherit}
-.topline{
-  height:3px;
-  background:linear-gradient(90deg,transparent,var(--gold),#f0dfb8,var(--gold),transparent);
-}
-
-header{
-  height:86px;
-  padding:0 22px;
-  display:grid;
-  grid-template-columns:1fr auto 1fr;
-  align-items:center;
-  border-bottom:1px solid var(--line);
-  background:rgba(5,5,5,.96);
-  position:sticky;
-  top:0;
-  z-index:20;
-  backdrop-filter:blur(16px);
-}
-
-header > a{
-  grid-column:3;
-  grid-row:1;
-  justify-self:end;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-
-.logo-image{
-  width:105px;
-  height:65px;
-  object-fit:contain;
-  display:block;
-}
-
-.header-note{display:none}
-
-.menu-button{
-  grid-column:1;
-  grid-row:1;
-  justify-self:start;
-  border:1px solid var(--line);
-  background:transparent;
-  color:var(--gold2);
-  padding:11px 15px;
-  font-size:10px;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  cursor:pointer;
-}
-
-.menu-button:hover{
-  background:var(--gold);
-  color:#090806;
-}
-
-.drawer{
-  position:fixed;
-  inset:0;
-  z-index:40;
-  background:rgba(0,0,0,.72);
-  visibility:hidden;
-  opacity:0;
-  transition:.35s;
-}
-
-.drawer.open{
-  visibility:visible;
-  opacity:1;
-}
-
-.drawer-panel{
-  height:100%;
-  width:min(360px,86vw);
-  background:#0b0a08;
-  border-right:1px solid var(--line);
-  padding:34px 28px;
-  transform:translateX(-100%);
-  transition:.4s;
-  display:flex;
-  flex-direction:column;
-  overflow-y:auto;
-}
-
+.topline{height:3px;background:linear-gradient(90deg,transparent,var(--gold),#f0dfb8,var(--gold),transparent)}
+header{height:82px;padding:0 clamp(18px,5vw,76px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(5,5,5,.92);position:sticky;top:0;z-index:20;backdrop-filter:blur(16px)}
+.logo-image{width:154px;height:auto;display:block}
+.header-note{font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase}
+.menu-button{border:1px solid var(--line);background:transparent;color:var(--gold2);padding:11px 15px;font-size:10px;letter-spacing:2px;text-transform:uppercase;cursor:pointer}
+.menu-button:hover{background:var(--gold);color:#090806}
+.drawer{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.72);visibility:hidden;opacity:0;transition:.35s}
+.drawer.open{visibility:visible;opacity:1}
+.drawer-panel{height:100%;width:min(360px,86vw);background:#0b0a08;border-right:1px solid var(--line);padding:34px 28px;transform:translateX(-100%);transition:.4s;display:flex;flex-direction:column}
 .drawer.open .drawer-panel{transform:translateX(0)}
-
-.drawer-top{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:50px;
-}
-
-.drawer-top img{
-  width:145px;
-  height:100px;
-  object-fit:contain;
-}
-
-.close-menu{
-  background:none;
-  border:0;
-  color:var(--gold);
-  font-size:28px;
-  cursor:pointer;
-}
-
-.drawer-link{
-  display:block;
-  padding:17px 0;
-  text-decoration:none;
-  border-bottom:1px solid var(--line);
-  font-family:'Cormorant Garamond',serif;
-  font-size:25px;
-  color:var(--cream);
-}
-
-.drawer-link:hover{color:var(--gold2)}
-
-.collections-toggle{
-  width:100%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:17px 0;
-  background:transparent;
-  border:0;
-  border-bottom:1px solid var(--line);
-  color:var(--cream);
-  font-family:'Cormorant Garamond',serif;
-  font-size:25px;
-  text-align:left;
-  cursor:pointer;
-}
-
-.collections-arrow{
-  color:var(--gold);
-  font-family:Arial,sans-serif;
-  font-size:23px;
-  transition:transform .3s;
-}
-
-.collections-toggle.open .collections-arrow{transform:rotate(180deg)}
-
-.submenu{
-  display:none;
-  padding:8px 0 12px 20px;
-  border-bottom:1px solid var(--line);
-}
-
-.submenu.open{
-  display:block;
-  animation:fade .3s ease;
-}
-
-.submenu a{
-  display:block;
-  padding:12px 0;
-  border:0;
-  color:#bca77d;
-  font-family:'DM Sans',sans-serif;
-  font-size:12px;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  text-decoration:none;
-}
-
-.submenu a:hover{color:var(--gold2)}
-
-.drawer-small{
-  margin-top:auto;
-  padding-top:40px;
-  color:var(--muted);
-  font-size:10px;
-  letter-spacing:2px;
-  line-height:2;
-}
-
-.hero{
-  min-height:660px;
-  position:relative;
-  display:grid;
-  place-items:center;
-  text-align:center;
-  padding:90px 22px 110px;
-  overflow:hidden;
-  background:
-    radial-gradient(ellipse at 50% 42%,rgba(128,91,39,.2),transparent 42%),
-    linear-gradient(180deg,#080705 0%,#050505 80%);
-}
-
-.hero-logo{
-  display:block;
-  width:min(280px,75vw);
-  height:auto;
-  object-fit:contain;
-  margin:0 auto 35px;
-}
-
-.hero:before,.hero:after{
-  content:"";
-  position:absolute;
-  border:1px solid rgba(200,169,107,.17);
-  border-radius:50%;
-  width:min(78vw,700px);
-  height:min(78vw,700px);
-  pointer-events:none;
-}
-
-.hero:after{
-  width:min(61vw,550px);
-  height:min(61vw,550px);
-  border-color:rgba(200,169,107,.1);
-}
-
-.hero-content{
-  position:relative;
-  z-index:1;
-  max-width:850px;
-}
-
-.hero-kicker{
-  font-size:10px;
-  letter-spacing:6px;
-  color:var(--gold2);
-  text-transform:uppercase;
-}
-
-.hero h1{
-  font-family:'Cormorant Garamond',Georgia,serif;
-  font-size:clamp(54px,9vw,108px);
-  line-height:.88;
-  font-weight:300;
-  letter-spacing:-2px;
-  margin:32px 0 24px;
-}
-
-.hero h1 em{
-  font-weight:300;
-  color:var(--gold2);
-}
-
-.hero p{
-  max-width:510px;
-  margin:0 auto;
-  color:#c3b9a8;
-  font-size:13px;
-  line-height:2;
-  letter-spacing:.3px;
-}
-
-.hero-cta{
-  display:inline-flex;
-  align-items:center;
-  gap:18px;
-  margin-top:38px;
-  padding:15px 25px;
-  border:1px solid var(--gold);
-  text-decoration:none;
-  color:var(--gold2);
-  font-size:10px;
-  letter-spacing:2.5px;
-  text-transform:uppercase;
-  transition:.25s;
-}
-
-.hero-cta:hover{
-  background:var(--gold);
-  color:#080705;
-}
-
-.hero-bottom{
-  position:absolute;
-  bottom:28px;
-  left:0;
-  right:0;
-  color:#7e725e;
-  font-size:9px;
-  letter-spacing:4px;
-  text-transform:uppercase;
-}
-
-.marquee{
-  overflow:hidden;
-  border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
-  padding:15px 0;
-  color:var(--gold);
-  font-family:'Cormorant Garamond',serif;
-  font-size:19px;
-  letter-spacing:5px;
-  white-space:nowrap;
-}
-
-.marquee span{
-  display:inline-block;
-  padding-left:4%;
-  animation:slide 32s linear infinite;
-}
-
+.drawer-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:50px}
+.drawer-top img{width:130px}
+.close-menu{background:none;border:0;color:var(--gold);font-size:28px;cursor:pointer}
+.drawer a{padding:17px 0;text-decoration:none;border-bottom:1px solid var(--line);font-family:'Cormorant Garamond',serif;font-size:25px;color:var(--cream)}
+.drawer a:hover{color:var(--gold2)}
+.drawer-small{margin-top:auto;color:var(--muted);font-size:10px;letter-spacing:2px;line-height:2}
+.hero{min-height:660px;position:relative;display:grid;place-items:center;text-align:center;padding:90px 22px 110px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,rgba(128,91,39,.2),transparent 42%),linear-gradient(180deg,#080705 0%,#050505 80%)}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(200,169,107,.17);border-radius:50%;width:min(78vw,700px);height:min(78vw,700px);pointer-events:none}
+.hero:after{width:min(61vw,550px);height:min(61vw,550px);border-color:rgba(200,169,107,.1)}
+.hero-content{position:relative;z-index:1;max-width:850px}
+.hero-kicker{font-size:10px;letter-spacing:6px;color:var(--gold2);text-transform:uppercase}
+.hero h1{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(54px,9vw,108px);line-height:.88;font-weight:300;letter-spacing:-2px;margin:32px 0 24px}
+.hero h1 em{font-weight:300;color:var(--gold2)}
+.hero p{max-width:510px;margin:0 auto;color:#c3b9a8;font-size:13px;line-height:2;letter-spacing:.3px}
+.hero-cta{display:inline-flex;align-items:center;gap:18px;margin-top:38px;padding:15px 25px;border:1px solid var(--gold);text-decoration:none;color:var(--gold2);font-size:10px;letter-spacing:2.5px;text-transform:uppercase;transition:.25s}
+.hero-cta:hover{background:var(--gold);color:#080705}
+.hero-bottom{position:absolute;bottom:28px;left:0;right:0;color:#7e725e;font-size:9px;letter-spacing:4px;text-transform:uppercase}
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 0;color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:19px;letter-spacing:5px;white-space:nowrap}
+.marquee span{display:inline-block;padding-left:4%;animation:slide 32s linear infinite}
 @keyframes slide{to{transform:translateX(-50%)}}
-
-.section{
-  max-width:1440px;
-  margin:auto;
-  padding:90px clamp(18px,5vw,76px) 110px;
-  scroll-margin-top:85px;
-}
-
-.section-head{
-  text-align:center;
-  margin-bottom:38px;
-}
-
-.eyebrow{
-  font-size:9px;
-  letter-spacing:4px;
-  color:var(--gold);
-  text-transform:uppercase;
-}
-
-.section h2{
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(38px,5vw,60px);
-  font-weight:300;
-  margin:13px 0 8px;
-}
-
-.intro{
-  color:var(--muted);
-  font-size:12px;
-  letter-spacing:.5px;
-}
-
-.filters{
-  display:flex;
-  gap:9px;
-  overflow-x:auto;
-  padding:14px 0 25px;
-  scrollbar-width:none;
-  justify-content:center;
-}
-
+.section{max-width:1440px;margin:auto;padding:90px clamp(18px,5vw,76px) 110px}
+.section-head{text-align:center;margin-bottom:38px}
+.eyebrow{font-size:9px;letter-spacing:4px;color:var(--gold);text-transform:uppercase}
+.section h2{font-family:'Cormorant Garamond',serif;font-size:clamp(38px,5vw,60px);font-weight:300;margin:13px 0 8px}
+.intro{color:var(--muted);font-size:12px;letter-spacing:.5px}
+.filters{display:flex;gap:9px;overflow-x:auto;padding:14px 0 25px;scrollbar-width:none;justify-content:center}
 .filters::-webkit-scrollbar{display:none}
-
-.filters button{
-  white-space:nowrap;
-  background:transparent;
-  color:#c7b58f;
-  border:1px solid rgba(200,169,107,.35);
-  padding:11px 17px;
-  font-size:9px;
-  letter-spacing:1.5px;
-  text-transform:uppercase;
-  cursor:pointer;
-  transition:.25s;
-}
-
-.filters button:hover,
-.filters button.active{
-  background:var(--gold);
-  color:#100e09;
-  border-color:var(--gold);
-}
-
-.house-story{
-  display:none;
-  max-width:760px;
-  margin:0 auto 34px;
-  padding:24px 30px;
-  border:1px solid var(--line);
-  background:linear-gradient(135deg,#100e0a,#080807);
-  text-align:center;
-  color:#c6beb1;
-  font-size:12px;
-  line-height:1.9;
-}
-
+.filters button{white-space:nowrap;background:transparent;color:#c7b58f;border:1px solid rgba(200,169,107,.35);padding:11px 17px;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:.25s}
+.filters button:hover,.filters button.active{background:var(--gold);color:#100e09;border-color:var(--gold)}
+.house-story{display:none;max-width:760px;margin:0 auto 34px;padding:24px 30px;border:1px solid var(--line);background:linear-gradient(135deg,#100e0a,#080807);text-align:center;color:#c6beb1;font-size:12px;line-height:1.9}
 .house-story.visible{display:block;animation:fade .4s}
-
-.house-story strong{
-  display:block;
-  color:var(--gold2);
-  font-family:'Cormorant Garamond',serif;
-  font-size:25px;
-  font-weight:400;
-  letter-spacing:2px;
-  margin-bottom:7px;
-}
-
-.grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:15px;
-}
-
-.card{
-  position:relative;
-  background:linear-gradient(160deg,#11100d,#080807 70%);
-  border:1px solid rgba(200,169,107,.2);
-  padding:10px;
-  display:flex;
-  flex-direction:column;
-  min-width:0;
-  transition:transform .35s,border-color .35s,box-shadow .35s;
-  animation:fade .55s both;
-}
-
-.card:hover{
-  transform:translateY(-7px);
-  border-color:rgba(200,169,107,.7);
-  box-shadow:0 18px 45px rgba(0,0,0,.45);
-}
-
-.photo{
-  width:100%;
-  aspect-ratio:4/5;
-  background:radial-gradient(ellipse,#242018,#0c0b09 70%);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  overflow:hidden;
-  position:relative;
-}
-
-.photo:after{
-  content:"";
-  position:absolute;
-  inset:0;
-  border:1px solid rgba(255,255,255,.035);
-  pointer-events:none;
-}
-
-.photo img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  transition:transform .7s;
-}
-
+.house-story strong{display:block;color:var(--gold2);font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:400;letter-spacing:2px;margin-bottom:7px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.card{position:relative;background:linear-gradient(160deg,#11100d,#080807 70%);border:1px solid rgba(200,169,107,.2);padding:10px;display:flex;flex-direction:column;min-width:0;transition:transform .35s,border-color .35s,box-shadow .35s;animation:fade .55s both}
+.card:hover{transform:translateY(-7px);border-color:rgba(200,169,107,.7);box-shadow:0 18px 45px rgba(0,0,0,.45)}
+.photo{width:100%;aspect-ratio:4/5;background:radial-gradient(ellipse,#242018,#0c0b09 70%);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.photo:after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.035);pointer-events:none}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
 .card:hover .photo img{transform:scale(1.045)}
-
-.no-photo{
-  color:#93866d;
-  text-align:center;
-  font-size:10px;
-  letter-spacing:2px;
-  padding:12px;
-}
-
-.brand{
-  font-size:9px;
-  letter-spacing:2.5px;
-  color:var(--gold);
-  margin-top:17px;
-  text-transform:uppercase;
-}
-
-.name{
-  font-family:'Cormorant Garamond',serif;
-  font-size:clamp(20px,2.2vw,27px);
-  font-weight:500;
-  margin:6px 0 8px;
-  min-height:32px;
-  color:#f1e8d8;
-}
-
-.description{
-  font-size:11px;
-  line-height:1.8;
-  color:#b9b1a5;
-  flex:1;
-}
-
-.notes{
-  font-size:10px;
-  line-height:1.8;
-  color:#c8b58f;
-  margin-top:13px;
-  padding-top:11px;
-  border-top:1px solid rgba(200,169,107,.18);
-}
-
-.notes-label{
-  display:block;
-  color:var(--gold);
-  font-size:8px;
-  letter-spacing:2px;
-  margin-bottom:5px;
-  font-weight:600;
-}
-
-.volume{
-  font-size:10px;
-  letter-spacing:1px;
-  color:#b9a77f;
-  margin-top:10px;
-}
-
-.price{
-  margin-top:14px;
-  color:var(--gold2);
-  font-family:'Cormorant Garamond',serif;
-  font-size:27px;
-}
-
-.old-price{
-  font:11px 'DM Sans',Arial;
-  color:#81796d;
-  text-decoration:line-through;
-  margin-right:8px;
-}
-
-.stock{
-  font-size:9px;
-  letter-spacing:.8px;
-  color:#b7aa91;
-  margin:7px 0 13px;
-}
-
-.stock.low{color:#e2b96f}
-.stock.out{color:#d58b7e}
-
-.order{
-  display:block;
-  text-align:center;
-  background:linear-gradient(110deg,#b38e50,#e2c98f);
-  color:#17130d;
-  text-decoration:none;
-  padding:13px 6px;
-  font-size:9px;
-  font-weight:600;
-  letter-spacing:1.4px;
-  margin-top:auto;
-  transition:.25s;
-}
-
-.order:hover{
-  filter:brightness(1.12);
-  letter-spacing:1.8px;
-}
-
-.order.disabled{
-  background:#39352e;
-  color:#a49a88;
-  pointer-events:none;
-}
-
-.promise{
-  border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
-  padding:52px 20px;
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
-  text-align:center;
-  background:linear-gradient(90deg,#080807,#100e0a,#080807);
-}
-
+.no-photo{color:#93866d;text-align:center;font-size:10px;letter-spacing:2px;padding:12px}
+.brand{font-size:9px;letter-spacing:2.5px;color:var(--gold);margin-top:17px;text-transform:uppercase}
+.name{font-family:'Cormorant Garamond',serif;font-size:clamp(20px,2.2vw,27px);font-weight:500;margin:6px 0 8px;min-height:32px;color:#f1e8d8}
+.description{font-size:11px;line-height:1.8;color:#b9b1a5;flex:1}
+.notes{font-size:10px;line-height:1.8;color:#c8b58f;margin-top:13px;padding-top:11px;border-top:1px solid rgba(200,169,107,.18)}
+.notes-label{display:block;color:var(--gold);font-size:8px;letter-spacing:2px;margin-bottom:5px;font-weight:600}
+.volume{font-size:10px;letter-spacing:1px;color:#b9a77f;margin-top:10px}
+.price{margin-top:14px;color:var(--gold2);font-family:'Cormorant Garamond',serif;font-size:27px}
+.old-price{font:11px 'DM Sans',Arial;color:#81796d;text-decoration:line-through;margin-right:8px}
+.stock{font-size:9px;letter-spacing:.8px;color:#b7aa91;margin:7px 0 13px}
+.stock.low{color:#e2b96f}.stock.out{color:#d58b7e}
+.order{display:block;text-align:center;background:linear-gradient(110deg,#b38e50,#e2c98f);color:#17130d;text-decoration:none;padding:13px 6px;font-size:9px;font-weight:600;letter-spacing:1.4px;margin-top:auto;transition:.25s}
+.order:hover{filter:brightness(1.12);letter-spacing:1.8px}
+.order.disabled{background:#39352e;color:#a49a88;pointer-events:none}
+.promise{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:52px 20px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center;background:linear-gradient(90deg,#080807,#100e0a,#080807)}
 .promise-item{padding:8px}
 .promise-icon{color:var(--gold);font-size:21px;margin-bottom:12px}
+.promise strong{display:block;font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--gold2);margin-bottom:6px}
+.promise span{font-size:9px;color:var(--muted);letter-spacing:1px}
+footer{text-align:center;border-top:1px solid var(--line);padding:55px 15px 38px;color:#a99d88;font-size:10px;line-height:2.2;background:#030303}
+.footer-logo{display:block;width:min(145px,42vw);height:auto;margin:0 auto 18px}
+.footer-slogan{font-family:'Cormorant Garamond',serif;font-size:25px;color:var(--gold2);margin-bottom:8px}
+.snap-link{display:inline-block;margin-top:22px;padding:13px 23px;border:1px solid var(--gold);color:var(--gold2);text-decoration:none;font-size:9px;letter-spacing:2px;transition:.25s}
+.snap-link:hover{background:var(--gold);color:#111}
+.backtop{position:fixed;right:17px;bottom:18px;z-index:15;width:42px;height:42px;border:1px solid var(--line);background:#0c0b09;color:var(--gold);font-size:19px;cursor:pointer;opacity:0;pointer-events:none;transition:.25s}
+.backtop.show{opacity:1;pointer-events:auto}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.reveal.visible{opacity:1;transform:none}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.card{padding:13px}.photo{aspect-ratio:4/4.7}}
+@media(min-width:1050px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.hero{min-height:760px}}
+@media(max-width:600px){header{height:70px}.logo-image{width:128px}.header-note{display:none}.hero{min-height:610px;padding-top:80px}.hero h1{font-size:59px}.hero-kicker{letter-spacing:4px;font-size:9px}.section{padding-top:66px;padding-bottom:75px}.filters{justify-content:flex-start}.promise{grid-template-columns:1fr;gap:26px;padding:42px 20px}.promise-item{padding:0}.grid{gap:10px}.card{padding:8px}.brand{font-size:8px}.name{font-size:20px;min-height:48px}.description{font-size:10px}.notes{font-size:9px}.price{font-size:24px}.order{font-size:8px;letter-spacing:.8px;padding:12px 3px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
-.promise strong{
-  display:block;
-  font-family:'Cormorant Garamond',serif;
-  font-size:20px;
-  font-weight:400;
-  color:var(--gold2);
-  margin-bottom:6px;
-}
+/* SCENTORA — refonte marbre blanc, noir & or */
+:root{--black:#f7f5f0;--panel:#fffefa;--gold:#a78343;--gold2:#74551f;--cream:#171612;--muted:#777166;--line:rgba(132,106,61,.28)}
+html,body{background:#f7f5f0;color:#171612}
+body:before{opacity:.055;mix-blend-mode:multiply}
+.topline{background:linear-gradient(90deg,transparent,#9b7a42,#e0cfaa,#9b7a42,transparent)}
+header{background:rgba(250,249,245,.94);border-bottom:1px solid var(--line)}
+.menu-button{color:#755a2c;border-color:var(--line)}
+.menu-button:hover{background:#a78343;color:#fff}
+.drawer{background:rgba(20,18,14,.45)}
+.drawer-panel{background:#fbfaf6;border-color:var(--line)}
+.drawer a{color:#242019}
+.close-menu{color:#8e6e37}
+.hero{min-height:0;padding:0;background:#f4f1e9;display:block}
+.hero:before,.hero:after{display:none}
+.hero-content{display:none}
+.hero-bottom{display:none}
+.banner{position:relative;width:100%;height:clamp(280px,49vw,650px);overflow:hidden;background:#e8e4da}
+.banner-track{display:flex;width:300%;height:100%;transition:transform .75s cubic-bezier(.2,.7,.2,1)}
+.banner-slide{width:33.3333%;height:100%;flex:0 0 33.3333%}
+.banner-slide img{width:100%;height:100%;display:block;object-fit:cover}
+.banner-dots{position:absolute;bottom:15px;left:0;right:0;display:flex;justify-content:center;gap:8px}
+.banner-dots button{width:7px;height:7px;border-radius:50%;border:1px solid #fff;background:#ffffff77;padding:0}
+.banner-dots button.active{background:#fff;transform:scale(1.35)}
+.banner-arrow{position:absolute;top:50%;transform:translateY(-50%);border:1px solid #fff9;background:#17130d66;color:#fff;width:38px;height:38px;border-radius:50%;font-size:20px;cursor:pointer}
+.banner-arrow.prev{left:12px}.banner-arrow.next{right:12px}
+.marquee{background:#f1eee6;border-color:var(--line);color:#8e6e37}
+.section{background:transparent}
+.section h2{color:#171612}
+.intro{color:#777166}
+.filters button{color:#74551f;border-color:rgba(132,106,61,.4)}
+.filters button:hover,.filters button.active{background:#a78343;color:#fff;border-color:#a78343}
+.house-story{background:#fffefa;color:#5f584b;border-color:var(--line)}
+.house-story strong{color:#74551f}
+.grid{gap:16px}
+.card{background:#fffefa;border:1px solid rgba(132,106,61,.22);box-shadow:0 8px 26px rgba(48,39,22,.055)}
+.card:hover{box-shadow:0 16px 35px rgba(48,39,22,.12)}
+.photo{background:#f1eee7}
+.photo:after{border-color:rgba(132,106,61,.1)}
+.brand{color:#94713b}
+.name{color:#211e18}
+.description{color:#625d53}
+.notes{color:#66532e;border-color:rgba(132,106,61,.2)}
+.notes-label{color:#94713b}
+.volume{color:#74551f}
+.price{color:#74551f}
+.old-price{color:#9a9387}
+.stock{color:#777166}
+.order{background:linear-gradient(110deg,#a78343,#dfc58e);color:#fff}
+.promise{background:#efede6;border-color:var(--line)}
+.promise strong{color:#74551f}
+.promise span{color:#777166}
+footer{background:#f1eee7;color:#665f52;border-color:var(--line)}
+.footer-slogan{color:#74551f}
+.snap-link{color:#74551f;border-color:#a78343}
+.backtop{background:#fffefa;color:#74551f;border-color:var(--line)}
+#adminAccess{background:#a78343;color:#fff}
+#adminPanel{background:#f8f6f0;color:#171612}
+#adminPanel input{background:#fff;color:#171612;border-color:#c9c0ad}
+#adminPanel button{background:#a78343;color:#fff}
+.adminProduct{border-color:#d4c9b5}
+@media(max-width:600px){.banner{height:clamp(250px,70vw,390px)}.banner-arrow{width:32px;height:32px}}
 
-.promise span{
-  font-size:9px;
-  color:var(--muted);
-  letter-spacing:1px;
-}
 
-footer{
-  text-align:center;
-  border-top:1px solid var(--line);
-  padding:55px 15px 38px;
-  color:#a99d88;
-  font-size:10px;
-  line-height:2.2;
-  background:#030303;
-}
+.header-actions{display:flex;align-items:center;gap:18px}.detail-view{max-width:1180px;margin:0 auto;padding:55px clamp(18px,5vw,70px);min-height:60vh}
+.detail-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:42px;align-items:start}
+.detail-photo{width:100%;max-height:680px;object-fit:contain;background:#f0ede5}.detail-brand{color:#94713b;letter-spacing:3px;font-size:10px;margin-top:12px}
+.detail-name{font:400 clamp(36px,5vw,58px) 'Cormorant Garamond',serif;margin:8px 0}.detail-description{color:#625d53;line-height:1.9;font-size:13px}
+.detail-notes{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);line-height:1.9;color:#66532e;font-size:12px}.detail-price{font:36px 'Cormorant Garamond',serif;color:#74551f;margin:24px 0}
+.detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.detail-actions button,.detail-actions a{border:0;padding:14px 18px;background:#a78343;color:white;text-decoration:none;font-size:10px;letter-spacing:1px;cursor:pointer}
+.detail-back{border:1px solid var(--line);background:transparent;color:#74551f;padding:10px 14px;margin-bottom:24px;cursor:pointer}
+.card-title-button{border:0;background:none;text-align:left;padding:0;cursor:pointer;color:inherit}
+.card-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:10px}
+.card-actions button,.card-actions a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:42px;padding:8px 5px;font-size:8px;letter-spacing:.5px;text-decoration:none;border:1px solid #a78343;cursor:pointer}
+.card-actions .add-cart{background:#fffefa;color:#74551f}.card-actions .whatsapp{background:#a78343;color:#fff}
+.card-actions button:disabled{opacity:.45;cursor:not-allowed}
+.cart-overlay{position:fixed;inset:0;background:#17130d77;z-index:15000;display:none;justify-content:flex-end}
+.cart-overlay.open{display:flex}.cart-panel{width:min(480px,100%);height:100%;background:#fbfaf6;padding:26px;overflow:auto;color:#171612}
+.cart-close{float:right;border:0;background:none;font-size:30px;color:#74551f}.cart-panel h2{font:38px 'Cormorant Garamond',serif}
+.cart-line{display:grid;grid-template-columns:1fr auto;gap:12px;padding:15px 0;border-bottom:1px solid var(--line);font-size:12px}
+.cart-line small{display:block;color:#777166;margin-top:5px}.cart-qty{display:flex;gap:7px;align-items:center}.cart-qty button{border:1px solid var(--line);background:#fff;padding:5px 9px;color:#74551f}
+.cart-total{font:27px 'Cormorant Garamond',serif;text-align:right;padding:22px 0;color:#74551f}
+.cart-checkout{width:100%;padding:15px;background:#a78343;color:#fff;border:0;letter-spacing:1px}
+@media(max-width:700px){.detail-layout{grid-template-columns:1fr;gap:18px}.header-actions .header-note{display:none}.header-actions{gap:0}.detail-view{padding-top:30px}.card-actions{grid-template-columns:1fr}.card-actions button,.card-actions a{font-size:8px}}
 
-.footer-logo{
-  display:block;
-  width:min(145px,42vw);
-  height:auto;
-  margin:0 auto 18px;
-}
-
-.footer-slogan{
-  font-family:'Cormorant Garamond',serif;
-  font-size:25px;
-  color:var(--gold2);
-  margin-bottom:8px;
-}
-
-.snap-link{
-  display:inline-block;
-  margin-top:22px;
-  padding:13px 23px;
-  border:1px solid var(--gold);
-  color:var(--gold2);
-  text-decoration:none;
-  font-size:9px;
-  letter-spacing:2px;
-  transition:.25s;
-}
-
-.snap-link:hover{
-  background:var(--gold);
-  color:#111;
-}
-
-.backtop{
-  position:fixed;
-  right:17px;
-  bottom:18px;
-  z-index:15;
-  width:42px;
-  height:42px;
-  border:1px solid var(--line);
-  background:#0c0b09;
-  color:var(--gold);
-  font-size:19px;
-  cursor:pointer;
-  opacity:0;
-  pointer-events:none;
-  transition:.25s;
-}
-
-.backtop.show{
-  opacity:1;
-  pointer-events:auto;
-}
-
-@keyframes fade{
-  from{opacity:0;transform:translateY(12px)}
-  to{opacity:1;transform:none}
-}
-
-@media(min-width:700px){
-  .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-  .card{padding:13px}
-  .photo{aspect-ratio:4/4.7}
-}
-
-@media(min-width:1050px){
-  .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .hero{min-height:760px}
-}
-
-@media(max-width:600px){
-  header{
-    height:82px;
-    padding:0 15px;
-    grid-template-columns:1fr auto 1fr;
-  }
-
-  .logo-image{width:95px;height:65px}
-  .menu-button{padding:10px 11px;font-size:9px;letter-spacing:1.5px}
-  .header-note{display:none}
-
-  .hero{
-    min-height:610px;
-    padding-top:20px;
-    place-items:start center;
-  }
-
-  .hero-logo{
-    width:min(250px,75vw);
-    margin-bottom:30px;
-  }
-
-  .hero h1{font-size:59px}
-  .hero-kicker{letter-spacing:4px;font-size:9px}
-
-  .section{padding-top:66px;padding-bottom:75px}
-  .filters{justify-content:flex-start}
-
-  .promise{
-    grid-template-columns:1fr;
-    gap:26px;
-    padding:42px 20px;
-  }
-
-  .promise-item{padding:0}
-  .grid{gap:10px}
-  .card{padding:8px}
-  .brand{font-size:8px}
-  .name{font-size:20px;min-height:48px}
-  .description{font-size:10px}
-  .notes{font-size:9px}
-  .price{font-size:24px}
-  .order{font-size:8px;letter-spacing:.8px;padding:12px 3px}
-}
-
-@media(prefers-reduced-motion:reduce){
-  *,*:before,*:after{
-    scroll-behavior:auto!important;
-    animation:none!important;
-    transition:none!important;
-  }
-}
 </style>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://eioitwvimgelvuoopvad.supabase.co";
 const SUPABASE_KEY = "sb_publishable_NRZT6svgcuBXdUvzOusq8A_zPs6vYZ-";
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 </script>
 </head>
-
 <body>
 
-<div class="topline"></div>
+<div id="introScreen" aria-label="Introduction SCENTORA">
+  <div class="intro-veins"></div>
+  <div class="intro-center">
+    <img src="scentora-logo.png" alt="SCENTORA" id="introLogo">
+    <div class="intro-rule"></div>
+    <p>L'ÉLÉGANCE SE PORTE</p>
+  </div>
+  <button id="introSound" type="button">ACTIVER LE SON</button>
+  <button id="introSkip" type="button">ENTRER</button>
+</div>
+<style>
+#introScreen{position:fixed;inset:0;z-index:20000;background:#f7f5f0;display:grid;place-items:center;overflow:hidden;transition:opacity 1s ease,visibility 1s ease}
+#introScreen.done{opacity:0;visibility:hidden;pointer-events:none}
+.intro-veins{position:absolute;inset:-10%;opacity:.18;background:
+radial-gradient(ellipse at 18% 22%,transparent 0 25%,#aaa49a 25.2%,transparent 25.6%),
+radial-gradient(ellipse at 78% 72%,transparent 0 30%,#aaa49a 30.2%,transparent 30.6%),
+linear-gradient(115deg,transparent 46%,#bdb7ad 46.15%,transparent 46.4%)}
+.intro-center{position:relative;text-align:center;opacity:0;transform:translateY(12px);animation:introReveal 1.4s .45s forwards}
+#introLogo{width:min(68vw,300px);height:auto;filter:drop-shadow(0 8px 16px #00000012)}
+.intro-rule{height:1px;width:0;margin:18px auto;background:#a78343;animation:ruleReveal .8s 1.5s forwards}
+.intro-center p{font-size:9px;letter-spacing:5px;color:#8b6a36;opacity:0;animation:fadeIn .8s 1.8s forwards}
+#introSound,#introSkip{position:absolute;bottom:24px;border:1px solid #a78343;background:#ffffffc9;color:#755a2c;padding:10px 14px;font-size:9px;letter-spacing:1.5px}
+#introSound{left:18px}#introSkip{right:18px}
+@keyframes introReveal{to{opacity:1;transform:none}}@keyframes ruleReveal{to{width:180px}}@keyframes fadeIn{to{opacity:1}}
+</style>
 
+<div class="topline"></div>
 <header>
   <button class="menu-button" id="openMenu" aria-label="Ouvrir le menu">☰ MENU</button>
-
-  <a href="#accueil" aria-label="SCENTORA accueil">
-    <img class="logo-image" src="scentora-logo.png" alt="SCENTORA — L'élégance se porte">
-  </a>
-
-  <div class="header-note">L'art du parfum · Depuis toujours</div>
+  <a href="#" aria-label="SCENTORA accueil"><img class="logo-image" src="scentora-logo.png" alt="SCENTORA — L'élégance se porte"></a>
+  <div class="header-actions"><button class="menu-button" id="cartOpen" type="button">PANIER <span id="cartCount">0</span></button><div class="header-note">L'art du parfum · Depuis toujours</div></div>
 </header>
 
 <div class="drawer" id="drawer" aria-hidden="true">
   <div class="drawer-panel">
-
-    <div class="drawer-top">
-      <img src="scentora-logo.png" alt="SCENTORA">
-      <button class="close-menu" id="closeMenu" aria-label="Fermer">×</button>
-    </div>
-
+    <div class="drawer-top"><img src="scentora-logo.png" alt="SCENTORA"><button class="close-menu" id="closeMenu" aria-label="Fermer">×</button></div>
     <a href="#accueil" class="drawer-link">Accueil</a>
-
-    <button class="collections-toggle" id="collectionsToggle" aria-expanded="false">
-      <span>Nos collections</span>
-      <span class="collections-arrow">⌄</span>
-    </button>
-
-    <div class="submenu" id="collectionsSubmenu">
-      <a href="#collection" class="brand-link" data-brand="REEF">Reef</a>
-      <a href="#collection" class="brand-link" data-brand="IBRAQ">Ibraq</a>
-      <a href="#collection" class="brand-link" data-brand="LATTAFA">Lattafa</a>
-      <a href="#collection" class="brand-link" data-brand="MAISON FRAGRANZA">Maison Fragranza</a>
-      <a href="#collection" class="brand-link" data-brand="PARIS CORNER">Paris Corner</a>
-    </div>
-
+    <a href="#collection" class="drawer-link">La collection</a>
+    <a href="#collection" class="drawer-link" data-filter="COFFRETS">Les coffrets</a>
     <a href="#footer" class="drawer-link">Nous contacter</a>
-
-    <div class="drawer-small">
-      SCENTORA<br>
-      L'ÉLÉGANCE SE PORTE.
-    </div>
-
+    <div class="drawer-small">SCENTORA<br>L'ÉLÉGANCE SE PORTE.</div>
   </div>
 </div>
 
+
 <section class="hero" id="accueil">
-  <div class="hero-content">
-
-    <img class="hero-logo" src="scentora-logo.png" alt="SCENTORA">
-
-    <div class="hero-kicker">COLLECTIONS & FRAGRANCES</div>
-
-    <h1>
-      Plus qu'un parfum,<br>
-      <em>une présence.</em>
-    </h1>
-
-    <p>
-      Découvrez une sélection de fragrances choisies pour leur caractère,
-      leur élégance et l'empreinte qu'elles laissent derrière elles.
-    </p>
-
-    <a class="hero-cta" href="#collection">
-      Découvrir la collection <span>↘</span>
-    </a>
-  </div>
-
-  <div class="hero-bottom">
-    Une signature. Une émotion. Une présence.
+  <div class="banner" id="banner">
+    <div class="banner-track" id="bannerTrack">
+      <div class="banner-slide"><img src="6D2AB8BD-0FBD-45A7-8A7E-110DAA0BF9BC.webp" alt="SCENTORA — visuel Pearl Musk 1"></div>
+      <div class="banner-slide"><img src="1AB31FBE-15B9-4E7B-B0A5-705FDECAF8DC(1).webp" alt="SCENTORA — visuel Pearl Musk 3"></div>
+      <div class="banner-slide"><img src="63E771AB-12B5-439F-ACCA-3696656AF03C(1).webp" alt="SCENTORA — visuel Pearl Musk 2"></div>
+    </div>
+    <button class="banner-arrow prev" id="bannerPrev" aria-label="Image précédente">‹</button>
+    <button class="banner-arrow next" id="bannerNext" aria-label="Image suivante">›</button>
+    <div class="banner-dots" id="bannerDots"><button class="active" aria-label="Diapositive 1"></button><button aria-label="Diapositive 2"></button><button aria-label="Diapositive 3"></button></div>
   </div>
 </section>
 
-<div class="marquee">
-  <span>
-    SCENTORA　✦　L'ÉLÉGANCE SE PORTE　✦　SCENTORA　✦
-    L'ÉLÉGANCE SE PORTE　✦　SCENTORA　✦　L'ÉLÉGANCE SE PORTE　✦
-  </span>
-</div>
+<div class="marquee"><span>SCENTORA　✦　L'ÉLÉGANCE SE PORTE　✦　SCENTORA　✦　L'ÉLÉGANCE SE PORTE　✦　SCENTORA　✦　L'ÉLÉGANCE SE PORTE　✦　</span></div>
 
 <main class="section" id="collection">
-
-  <div class="section-head">
+  <div class="section-head reveal">
     <div class="eyebrow">L'EXIGENCE DU CHOIX</div>
-    <h2>Nos collections</h2>
+    <h2>La collection</h2>
     <p class="intro">Des parfums pour révéler votre signature.</p>
   </div>
-
   <nav class="filters" id="filters" aria-label="Filtrer les produits"></nav>
-
   <div class="house-story" id="houseStory"></div>
-
   <div class="grid" id="products"></div>
-
 </main>
+<section id="detailView" class="detail-view" hidden></section>
+<div id="cartOverlay" class="cart-overlay" aria-hidden="true"><div class="cart-panel"><button id="cartClose" class="cart-close">×</button><h2>Votre panier</h2><div id="cartItems"></div><div class="cart-total" id="cartTotal"></div><button id="cartWhatsApp" class="cart-checkout">COMMANDER SUR WHATSAPP</button></div></div>
 
 <section class="promise">
-
-  <div class="promise-item">
-    <div class="promise-icon">✧</div>
-    <strong>Une sélection soignée</strong>
-    <span>DES FRAGRANCES CHOISIES AVEC ATTENTION</span>
-  </div>
-
-  <div class="promise-item">
-    <div class="promise-icon">◇</div>
-    <strong>Un conseil à votre écoute</strong>
-    <span>ÉCHANGEZ AVEC NOUS SUR WHATSAPP</span>
-  </div>
-
-  <div class="promise-item">
-    <div class="promise-icon">✦</div>
-    <strong>Votre signature olfactive</strong>
-    <span>TROUVEZ LE PARFUM QUI VOUS RESSEMBLE</span>
-  </div>
-
+  <div class="promise-item"><div class="promise-icon">✧</div><strong>Une sélection soignée</strong><span>DES FRAGRANCES CHOISIES AVEC ATTENTION</span></div>
+  <div class="promise-item"><div class="promise-icon">◇</div><strong>Un conseil à votre écoute</strong><span>ÉCHANGEZ AVEC NOUS SUR WHATSAPP</span></div>
+  <div class="promise-item"><div class="promise-icon">✦</div><strong>Votre signature olfactive</strong><span>TROUVEZ LE PARFUM QUI VOUS RESSEMBLE</span></div>
 </section>
 
 <footer id="footer">
-
   <img class="footer-logo" src="scentora-logo.png" alt="SCENTORA">
-
   <div class="footer-slogan">L'élégance se porte.</div>
-
   Commandes sur WhatsApp et actualités sur Snapchat.<br>
-
-  <a class="snap-link"
-     href="https://snapchat.com/t/mgmPu4mm"
-     target="_blank"
-     rel="noopener">
-    NOUS SUIVRE SUR SNAPCHAT
-  </a>
-
-  <div style="margin-top:28px;color:#625b50;font-size:9px;letter-spacing:2px">
-    © SCENTORA — TOUS DROITS RÉSERVÉS
-  </div>
-
+  <a class="snap-link" href="https://snapchat.com/t/mgmPu4mm" target="_blank" rel="noopener">NOUS SUIVRE SUR SNAPCHAT</a>
+  <div style="margin-top:28px;color:#625b50;font-size:9px;letter-spacing:2px">© SCENTORA — TOUS DROITS RÉSERVÉS</div>
 </footer>
-
 <button class="backtop" id="backtop" aria-label="Retour en haut">↑</button>
 
 <script>
-
-/* COORDONNÉES WHATSAPP */
-
 const WHATSAPP = "33652103137";
 
-/* PRODUITS SCENTORA */
-
 const products = [
-
-{
-brand:"REEF",
-name:"Sea Or",
-volume:"100 ml",
-price:60,
-old:80,
-image:"D6E0E4B7-0364-48D4-99CA-F34BB889688B.png",
-description:"Une ouverture éclatante d'agrumes qui dévoile un bouquet de fleurs blanches. La vanille et le musc apportent une finition douce, élégante et lumineuse.",
-notes:"Mandarine • Bergamote • Fleurs blanches • Fleur d'oranger • Vanille • Musc • Santal"
-},
-
-{
-brand:"REEF",
-name:"Coral Bloom",
-volume:"100 ml",
-price:60,
-old:80,
-image:"4E1C664A-439F-43E0-9ABE-D059C94757BD.png",
-description:"Une fragrance délicate et enveloppante. La fraîcheur des fleurs blanches s'unit à la douceur de la vanille pour une présence subtile et séduisante.",
-notes:"Musc blanc • Fleur d'oranger • Vanille"
-},
-
-{
-brand:"REEF",
-name:"Zahwah",
-volume:"100 ml",
-price:60,
-old:80,
-image:"2E6A292B-EAC7-40DB-88E0-7AE8B7A83F01.png",
-description:"Une fragrance de caractère, riche et sophistiquée. Les épices et les fleurs s'entrelacent avec une base chaleureuse et précieuse.",
-notes:"Lavande • Noisette • Safran • Rose • Jasmin • Vanille • Ambre"
-},
-
-{
-brand:"REEF",
-name:"Summer Pink",
-volume:"100 ml",
-price:60,
-old:80,
-image:"55BC8AD7-5571-4C9A-B5A0-9087DBF22189.png",
-description:"Une fragrance délicate et solaire. La poire apporte une touche fruitée lumineuse, sublimée par un fond ambré et boisé.",
-notes:"Poire • Ambre • Bois de santal"
-},
-
-{
-brand:"REEF",
-name:"33 White",
-volume:"100 ml",
-price:60,
-old:80,
-image:"61E1830E-9A1D-484C-ABED-8BCF134E808F.png",
-description:"Une création affirmée où les fruits rencontrent la profondeur du safran et la noblesse du oud.",
-notes:"Fruits rouges • Safran • Oud"
-},
-
-{
-brand:"REEF",
-name:"Pearl Musk",
-volume:"100 ml",
-price:60,
-old:80,
-image:"AC8624C8-8BE4-4546-9E6D-406738C939C4.png",
-description:"Une fragrance douce et enveloppante, à la fois chaleureuse et élégante. Une composition gourmande qui laisse un sillage réconfortant.",
-notes:"Fleur d'oranger • Cannelle • Musc • Ambre • Praliné"
-},
-
-{
-brand:"REEF",
-name:"Pure Fruity",
-volume:"150 ml",
-price:60,
-old:90,
-image:"FCE6A57A-6724-4B0A-BC85-03C7B85544D8.png",
-description:"Un accord fruité éclatant qui dévoile progressivement un cœur floral lumineux. Une fragrance généreuse, équilibrée par un fond doux et chaleureux.",
-notes:"Agrumes • Fruits rouges • Fruits exotiques • Jasmin • Musc blanc"
-},
-
-{
-brand:"REEF",
-name:"Pure Musk",
-volume:"150 ml",
-price:60,
-old:90,
-image:"633FECAC-09D3-47BC-B65E-4435D4D70855.png",
-description:"Une fragrance tout en douceur, construite autour d'un musc pur et réconfortant. Une présence délicate pour celles et ceux qui aiment les sillages subtils.",
-notes:"Fruit de la passion • Musc"
-},
-
-{
-brand:"REEF",
-name:"Violet Musk",
-volume:"100 ml",
-price:60,
-old:80,
-image:"37F2E6B0-1245-4385-A4C5-C88E3FDE56E9.png",
-description:"Un parfum aux accents boisés et musqués, élégant et enveloppant. Une signature moderne qui joue sur la douceur et la profondeur.",
-notes:"Cashmeran • Notes boisées • Musc • Ambroxan"
-},
-
-{
-brand:"REEF",
-name:"Princess Reef",
-volume:"100 ml",
-price:60,
-old:80,
-image:"095F200C-79A7-4999-B406-311490308789.png",
-description:"Une composition féminine et lumineuse où les fruits délicats rencontrent un bouquet floral raffiné. Le fond musqué prolonge son élégance.",
-notes:"Litchi • Poire • Bergamote • Rose • Pivoine • Musc blanc"
-},
-
-{
-brand:"REEF",
-name:"Bluest",
-volume:"150 ml",
-price:60,
-old:90,
-image:"B2A0DB11-EED7-4239-9678-5ACB5BF69AA0.png",
-description:"Une fragrance élégante et singulière, où la fraîcheur aromatique de la cardamome rencontre la noblesse de l'iris et la chaleur de l'ambre.",
-notes:"Cardamome • Iris • Ambre"
-},
-
-{
-brand:"REEF",
-name:"Aurum",
-volume:"150 ml",
-price:60,
-old:90,
-image:"FB224F62-28D1-4817-A1E9-B4C0EB8856D0.png",
-description:"Une ouverture fruitée et généreuse évolue vers un cœur floral gourmand. Une fragrance chaleureuse, pensée pour laisser une impression mémorable.",
-notes:"Ananas • Pomme • Fraise • Jasmin • Caramel • Cèdre • Musc • Ambre"
-},
-
-{
-brand:"REEF",
-name:"Veridian",
-volume:"150 ml",
-price:60,
-old:90,
-image:"F3AC0B19-3C73-4F7F-9EFE-42CBB5A325F6.png",
-description:"Une composition raffinée aux contrastes délicats. Les notes lumineuses et florales se fondent dans un sillage doux, vanillé et ambré.",
-notes:"Encens • Fleur d'amandier • Clémentine • Jasmin • Pivoine • Vanille • Ambre"
-},
-
-{
-brand:"REEF",
-name:"Coffret Violet Musk",
-type:"Coffret",
-price:80,
-old:120,
-image:"655D05DF-CB9E-4781-97FA-A8941BCCCD43.png",
-description:"L'univers Violet Musk présenté dans un coffret élégant. Une belle attention à offrir ou à s'offrir.",
-notes:"Cashmeran • Bois • Ambroxan • Musc"
-},
-
-{
-brand:"REEF",
-name:"Coffret Pearl Musk",
-type:"Coffret",
-price:80,
-old:120,
-image:"F59EAE76-322F-423F-9D7B-56DE516D85C1.png",
-description:"Un coffret raffiné autour de Pearl Musk, idéal pour découvrir ou offrir cet univers doux et enveloppant.",
-notes:"Tête : Fleur d'oranger • Cœur : Cannelle • Fond : Praliné • Ambre • Musc"
-},
-
-{
-brand:"MAISON FRAGRANZA",
-name:"Rosa Vento",
-volume:"100 ml",
-price:50,
-image:"rosa-vento.webp",
-description:"Une fragrance florale et fruitée qui associe l'éclat des fruits rouges à l'élégance d'une rose blanche. La vanille et le caramel apportent une touche douce et gourmande.",
-notes:"Fruits rouges • Fruits exotiques • Rose blanche • Musc poudré • Vanille crémeuse • Caramel fondant"
-},
-
-{
-brand:"MAISON FRAGRANZA",
-name:"Santal Gourmand",
-volume:"100 ml",
-price:50,
-image:"santal-gourmand.webp",
-description:"Une composition gourmande où la pistache et la framboise rencontrent un cœur délicat de barbe à papa. Le bois de santal apporte une profondeur chaleureuse.",
-notes:"Pistache • Framboise • Barbe à papa • Bois de santal"
-},
-
-{
-brand:"MAISON FRAGRANZA",
-name:"Fragamour",
-volume:"100 ml",
-price:50,
-image:"fragamour.webp",
-description:"Une fragrance tendre et lumineuse qui marie la fraîcheur de la poire blanche à la délicatesse de la rose de Damas. La vanille et la fève tonka prolongent son sillage.",
-notes:"Poire blanche • Rose de Damas • Vanille Bourbon • Fève tonka"
-},
-
-{
-brand:"MAISON FRAGRANZA",
-name:"BLVD Haussmann",
-volume:"100 ml",
-price:50,
-image:"blvd-haussmann.webp",
-description:"Une fragrance élégante et structurée où l'iris rencontre la profondeur de l'ambre gris. Le cuir et les notes boisées lui donnent une signature affirmée.",
-notes:"Iris • Fève tonka • Ambre gris • Cuir"
-},
-
-{
-brand:"MAISON FRAGRANZA",
-name:"Cœur Blanc",
-volume:"100 ml",
-price:50,
-image:"coeur-blanc.webp",
-description:"Une fragrance douce et enveloppante qui associe la rondeur de la vanille à la douceur de la noix de coco. Le musc blanc signe un sillage délicat.",
-notes:"Vanille • Noix de coco • Musc blanc • Bois de cèdre"
-},
-
-{
-brand:"LATTAFA",
-name:"Art of Universe",
-volume:"100 ml",
-price:50,
-image:"art-of-universe.webp",
-description:"Une fragrance fraîche et aromatique qui mêle les agrumes et les notes épicées à un cœur fruité et floral. Le cèdre, l'ambre et le musc apportent une finition chaleureuse.",
-notes:"Bergamote • Mandarine • Gingembre • Menthe • Fleur d'oranger • Poire • Bois de cèdre • Ambre • Musc"
-},
-
-{
-brand:"LATTAFA",
-name:"Coffret Art of Universe",
-type:"Coffret",
-price:80,
-image:"coffret-art-of-universe.webp",
-description:"Art of Universe dans sa présentation coffret, une belle idée pour offrir ou se faire plaisir.",
-notes:"Bergamote • Mandarine • Gingembre • Menthe • Fleur d'oranger • Poire • Bois de cèdre • Ambre • Musc"
-},
-
-{
-brand:"PARIS CORNER",
-name:"Taskeen Lactéa Divina",
-volume:"100 ml",
-price:30,
-image:"taskeen-lactea-divina.webp",
-description:"Une composition gourmande et enveloppante. Le cacao et l'encens ouvrent la fragrance, avant un cœur floral et un fond crémeux.",
-notes:"Cacao • Encens • Jasmin • Tubéreuse • Lait • Vanille • Fève tonka"
-},
-
-{
-brand:"IBRAQ",
-name:"Coffret Tobacco — 9 parfums",
-type:"Coffret",
-price:80,
-image:"ibraq-coffret-tobacco.webp",
-description:"Neuf fragrances de 20 ml inspirées de différentes facettes du tabac, entre accords fruités, épicés, boisés et gourmands.",
-volume:"9 × 20 ml",
-notes:"Greek Tobacco : Litchi • Narcisse • Rose • Abricot • Fleur d'oranger • Iris • Pivoine • Musc • Tabac<br>Brazilian Tobacco : Bergamote • Poivre rose • Piment • Lavande • Tabac • Oud • Cèdre • Cerise • Cuir • Patchouli • Vétiver<br>Cuban Tobacco : Tabac • Cacao • Cuir • Santal • Vanille • Miel • Noix de coco<br>French Tobacco : Mandarine • Orange sanguine • Pomme verte • Gingembre • Néroli • Cannelle • Tabac • Citronnelle • Encens • Gaïac • Iris<br>Arabian Tobacco : Tabac • Iris • Safran • Caramel salé • Fève tonka • Rose • Café • Notes fumées • Patchouli • Ambre • Musc<br>Dominican Tobacco : Tabac • Cannelle • Lavande • Gaïac • Orchidée • Safran • Bergamote • Néroli<br>Spanish Tobacco : Notes aquatiques • Fève tonka • Safran • Cacao • Ambre • Tabac • Iris • Notes boisées<br>Jamaican Tobacco : Patchouli • Ambre • Tabac • Cèdre • Oud • Jasmin • Vétiver<br>Mexican Tobacco : Chocolat noir • Cèdre • Lilas • Cannelle • Tabac • Ambre • Rose"
-}
-
+{brand:"REEF",name:"Sea Or",volume:"100 ml",price:60,old:80,image:"D6E0E4B7-0364-48D4-99CA-F34BB889688B.png",description:"Une ouverture éclatante d'agrumes qui dévoile un bouquet de fleurs blanches. La vanille et le musc apportent une finition douce, élégante et lumineuse.",notes:"Mandarine • Bergamote • Fleurs blanches • Fleur d'oranger • Vanille • Musc • Santal"},
+{brand:"REEF",name:"Coral Bloom",volume:"100 ml",price:60,old:80,image:"4E1C664A-439F-43E0-9ABE-D059C94757BD.png",description:"Une fragrance délicate et enveloppante. La fraîcheur des fleurs blanches s'unit à la douceur de la vanille pour une présence subtile et séduisante.",notes:"Musc blanc • Fleur d'oranger • Vanille"},
+{brand:"REEF",name:"Zahwah",volume:"100 ml",price:60,old:80,image:"2E6A292B-EAC7-40DB-88E0-7AE8B7A83F01.png",description:"Une fragrance de caractère, riche et sophistiquée. Les épices et les fleurs s'entrelacent avec une base chaleureuse et précieuse.",notes:"Lavande • Noisette • Safran • Rose • Jasmin • Vanille • Ambre"},
+{brand:"REEF",name:"Summer Pink",volume:"100 ml",price:60,old:80,image:"55BC8AD7-5571-4C9A-B5A0-9087DBF22189.png",description:"Une fragrance délicate et solaire. La poire apporte une touche fruitée lumineuse, sublimée par un fond ambré et boisé.",notes:"Poire • Ambre • Bois de santal"},
+{brand:"REEF",name:"33 White",volume:"100 ml",price:60,old:80,image:"61E1830E-9A1D-484C-ABED-8BCF134E808F.png",description:"Une création affirmée où les fruits rencontrent la profondeur du safran et la noblesse du oud.",notes:"Fruits rouges • Safran • Oud"},
+{brand:"REEF",name:"Pearl Musk",volume:"100 ml",price:60,old:80,image:"AC8624C8-8BE4-4546-9E6D-406738C939C4.png",description:"Une fragrance douce et enveloppante, à la fois chaleureuse et élégante. Une composition gourmande qui laisse un sillage réconfortant.",notes:"Fleur d'oranger • Cannelle • Musc • Ambre • Praliné"},
+{brand:"REEF",name:"Pure Fruity",volume:"150 ml",price:60,old:90,image:"FCE6A57A-6724-4B0A-BC85-03C7B85544D8.png",description:"Un accord fruité éclatant qui dévoile progressivement un cœur floral lumineux. Une fragrance généreuse, équilibrée par un fond doux et chaleureux.",notes:"Agrumes • Fruits rouges • Fruits exotiques • Jasmin • Musc blanc"},
+{brand:"REEF",name:"Pure Musk",volume:"150 ml",price:60,old:90,image:"633FECAC-09D3-47BC-B65E-4435D4D70855.png",description:"Une fragrance tout en douceur, construite autour d'un musc pur et réconfortant. Une présence délicate pour celles et ceux qui aiment les sillages subtils.",notes:"Fruit de la passion • Musc"},
+{brand:"REEF",name:"Violet Musk",volume:"100 ml",price:60,old:80,image:"37F2E6B0-1245-4385-A4C5-C88E3FDE56E9.png",description:"Un parfum aux accents boisés et musqués, élégant et enveloppant. Une signature moderne qui joue sur la douceur et la profondeur.",notes:"Cashmeran • Notes boisées • Musc • Ambroxan"},
+{brand:"REEF",name:"Princess Reef",volume:"100 ml",price:60,old:80,image:"095F200C-79A7-4999-B406-311490308789.png",description:"Une composition féminine et lumineuse où les fruits délicats rencontrent un bouquet floral raffiné. Le fond musqué prolonge son élégance.",notes:"Litchi • Poire • Bergamote • Rose • Pivoine • Musc blanc"},
+{brand:"REEF",name:"Bluest",volume:"150 ml",price:60,old:90,image:"B2A0DB11-EED7-4239-9678-5ACB5BF69AA0.png",description:"Une fragrance élégante et singulière, où la fraîcheur aromatique de la cardamome rencontre la noblesse de l'iris et la chaleur de l'ambre.",notes:"Cardamome • Iris • Ambre"},
+{brand:"REEF",name:"Aurum",volume:"150 ml",price:60,old:90,image:"FB224F62-28D1-4817-A1E9-B4C0EB8856D0.png",description:"Une ouverture fruitée et généreuse évolue vers un cœur floral gourmand. Une fragrance chaleureuse, pensée pour laisser une impression mémorable.",notes:"Ananas • Pomme • Fraise • Jasmin • Caramel • Cèdre • Musc • Ambre"},
+{brand:"REEF",name:"Veridian",volume:"150 ml",price:60,old:90,image:"F3AC0B19-3C73-4F7F-9EFE-42CBB5A325F6.png",description:"Une composition raffinée aux contrastes délicats. Les notes lumineuses et florales se fondent dans un sillage doux, vanillé et ambré.",notes:"Encens • Fleur d'amandier • Clémentine • Jasmin • Pivoine • Vanille • Ambre"},
+{brand:"REEF",name:"Coffret Violet Musk",type:"Coffret",price:80,old:120,image:"655D05DF-CB9E-4781-97FA-A8941BCCCD43.png",description:"L'univers Violet Musk présenté dans un coffret élégant. Une belle attention à offrir ou à s'offrir.",notes:"Cashmeran • Bois • Ambroxan • Musc"},
+{brand:"REEF",name:"Coffret Pearl Musk",type:"Coffret",price:80,old:120,image:"F59EAE76-322F-423F-9D7B-56DE516D85C1.png",description:"Un coffret raffiné autour de Pearl Musk, idéal pour découvrir ou offrir cet univers doux et enveloppant.",notes:"Tête : Fleur d'oranger • Cœur : Cannelle • Fond : Praliné • Ambre • Musc"},
+{brand:"MAISON FRAGRANZA",name:"Rosa Vento",volume:"100 ml",price:50,image:"rosa-vento.webp",description:"Une fragrance florale et fruitée qui associe l'éclat des fruits rouges à l'élégance d'une rose blanche. La vanille et le caramel apportent une touche douce et gourmande.",notes:"Fruits rouges • Fruits exotiques • Rose blanche • Musc poudré • Vanille crémeuse • Caramel fondant"},
+{brand:"MAISON FRAGRANZA",name:"Santal Gourmand",volume:"100 ml",price:50,image:"santal-gourmand.webp",description:"Une composition gourmande où la pistache et la framboise rencontrent un cœur délicat de barbe à papa. Le bois de santal apporte une profondeur chaleureuse.",notes:"Pistache • Framboise • Barbe à papa • Bois de santal"},
+{brand:"MAISON FRAGRANZA",name:"Fragamour",volume:"100 ml",price:50,image:"fragamour.webp",description:"Une fragrance tendre et lumineuse qui marie la fraîcheur de la poire blanche à la délicatesse de la rose de Damas. La vanille et la fève tonka prolongent son sillage.",notes:"Poire blanche • Rose de Damas • Vanille Bourbon • Fève tonka"},
+{brand:"MAISON FRAGRANZA",name:"BLVD Haussmann",volume:"100 ml",price:50,image:"blvd-haussmann.webp",description:"Une fragrance élégante et structurée où l'iris rencontre la profondeur de l'ambre gris. Le cuir et les notes boisées lui donnent une signature affirmée.",notes:"Iris • Fève tonka • Ambre gris • Cuir"},
+{brand:"MAISON FRAGRANZA",name:"Cœur Blanc",volume:"100 ml",price:50,image:"coeur-blanc.webp",description:"Une fragrance douce et enveloppante qui associe la rondeur de la vanille à la douceur de la noix de coco. Le musc blanc signe un sillage délicat.",notes:"Vanille • Noix de coco • Musc blanc • Bois de cèdre"},
+{brand:"LATTAFA",name:"Art of Universe",volume:"100 ml",price:50,image:"art-of-universe.webp",description:"Une fragrance fraîche et aromatique qui mêle les agrumes et les notes épicées à un cœur fruité et floral. Le cèdre, l'ambre et le musc apportent une finition chaleureuse.",notes:"Bergamote • Mandarine • Gingembre • Menthe • Fleur d'oranger • Poire • Bois de cèdre • Ambre • Musc"},
+{brand:"LATTAFA",name:"Coffret Art of Universe",type:"Coffret",price:80,image:"coffret-art-of-universe.webp",description:"Art of Universe dans sa présentation coffret, une belle idée pour offrir ou se faire plaisir.",notes:"Bergamote • Mandarine • Gingembre • Menthe • Fleur d'oranger • Poire • Bois de cèdre • Ambre • Musc"},
+{brand:"PARIS CORNER",name:"Taskeen Lactéa Divina",volume:"100 ml",price:30,image:"taskeen-lactea-divina.webp",description:"Une composition gourmande et enveloppante. Le cacao et l'encens ouvrent la fragrance, avant un cœur floral et un fond crémeux.",notes:"Cacao • Encens • Jasmin • Tubéreuse • Lait • Vanille • Fève tonka"},
+{brand:"IBRAQ",name:"Coffret Tobacco — 9 parfums",type:"Coffret",price:80,image:"ibraq-coffret-tobacco.webp",description:"Neuf fragrances de 20 ml inspirées de différentes facettes du tabac, entre accords fruités, épicés, boisés et gourmands.",notes:"Greek Tobacco : Litchi • Narcisse • Rose • Abricot • Fleur d'oranger • Iris • Pivoine • Musc • Tabac<br>Brazilian Tobacco : Bergamote • Poivre rose • Piment • Lavande • Tabac • Oud • Cèdre • Cerise • Cuir • Patchouli • Vétiver<br>Cuban Tobacco : Tabac • Cacao • Cuir • Santal • Vanille • Miel • Noix de coco<br>French Tobacco : Mandarine • Orange sanguine • Pomme verte • Gingembre • Néroli • Cannelle • Tabac • Citronnelle • Encens • Gaïac • Iris<br>Arabian Tobacco : Tabac • Iris • Safran • Caramel salé • Fève tonka • Rose • Café • Notes fumées • Patchouli • Ambre • Musc<br>Dominican Tobacco : Tabac • Cannelle • Lavande • Gaïac • Orchidée • Safran • Bergamote • Néroli<br>Spanish Tobacco : Notes aquatiques • Fève tonka • Safran • Cacao • Ambre • Tabac • Iris • Notes boisées<br>Jamaican Tobacco : Patchouli • Ambre • Tabac • Cèdre • Oud • Jasmin • Vétiver<br>Mexican Tobacco : Chocolat noir • Cèdre • Lilas • Cannelle • Tabac • Ambre • Rose",volume:"9 × 20 ml"}
 ];
 
-/* STOCKS DE SECOURS : UTILISÉS SI SUPABASE EST INDISPONIBLE */
-
 const stocks = Object.fromEntries(products.map(p => [p.name, 0]));
-
-[
-  "Sea Or",
-  "Coral Bloom",
-  "Zahwah",
-  "Summer Pink",
-  "33 White",
-  "Pearl Musk",
-  "Pure Fruity",
-  "Pure Musk",
-  "Violet Musk",
-  "Princess Reef",
-  "Bluest",
-  "Aurum",
-  "Veridian"
-].forEach(name => stocks[name] = 2);
-
+["Sea Or","Coral Bloom","Zahwah","Summer Pink","33 White","Pearl Musk","Pure Fruity","Pure Musk","Violet Musk","Princess Reef","Bluest","Aurum","Veridian"].forEach(name => stocks[name] = 2);
 stocks["Coffret Violet Musk"] = 4;
 stocks["Coffret Pearl Musk"] = 4;
-
-[
-  "Rosa Vento",
-  "Santal Gourmand",
-  "Fragamour",
-  "BLVD Haussmann",
-  "Cœur Blanc"
-].forEach(name => stocks[name] = 1);
-
+["Rosa Vento","Santal Gourmand","Fragamour","BLVD Haussmann","Cœur Blanc"].forEach(name => stocks[name] = 1);
 stocks["Art of Universe"] = 0;
 stocks["Coffret Art of Universe"] = 2;
 stocks["Taskeen Lactéa Divina"] = 6;
 stocks["Coffret Tobacco — 9 parfums"] = 2;
 
-/* SYNCHRONISATION DES STOCKS ET PRIX DEPUIS SUPABASE */
-
-async function syncPublicProducts(){
-
+// Les stocks et les prix affichés sur le site public viennent de Supabase.
+async function syncProductsFromSupabase(){
   const { data, error } = await supabaseClient
     .from("products")
     .select("name,price,stock");
 
   if(error){
-    console.error("Erreur de synchronisation Supabase :", error.message);
+    console.warn("Synchronisation Supabase impossible :", error.message);
     return;
   }
 
-  if(!data) return;
-
-  data.forEach(row => {
-
+  (data || []).forEach(row => {
     const product = products.find(p => p.name === row.name);
-
-    if(product){
-
-      if(row.price !== null && row.price !== undefined){
-        product.price = Number(row.price);
-      }
-
-      if(row.stock !== null && row.stock !== undefined){
-        stocks[product.name] = Number(row.stock);
-      }
-
+    if(!product) return;
+    stocks[product.name] = Number(row.stock ?? 0);
+    if(row.price !== null && row.price !== undefined){
+      product.price = Number(row.price);
     }
-
   });
 
   renderProducts();
-
 }
 
-/* HISTOIRE DES MAISONS */
-
 const histories = {
-
-"REEF":
-"Née en Arabie saoudite, REEF célèbre l'art de la parfumerie orientale. La maison associe les traditions olfactives arabes à une vision moderne et raffinée. Ses créations incarnent élégance, caractère et authenticité.",
-
-"MAISON FRAGRANZA":
-"Fondée à Paris en 2024, Maison Fragranza réinvente la parfumerie de niche. Ses créations unisexes, façonnées en France, allient savoir-faire, modernité et élégance. Chaque fragrance possède sa propre identité.",
-
-"PARIS CORNER":
-"Née à Dubaï, Paris Corner puise son inspiration dans la richesse de la parfumerie orientale. Depuis près de 30 ans, la maison explore des accords audacieux et contemporains. Son ambition : rendre le parfum accessible sans oublier le caractère.",
-
-"LATTAFA":
-"Fondée dans les années 1980, Lattafa est une maison familiale émiratie. Elle associe l'héritage de la parfumerie orientale à des créations modernes et audacieuses. Aujourd'hui, ses fragrances séduisent les amateurs de parfum dans le monde entier.",
-
-"IBRAQ":
-"Héritière d'une histoire familiale commencée à La Mecque en 1929, IBRAQ puise ses racines dans la tradition du parfum oriental. Oud, ambre et savoir-faire familial composent son univers. Une maison qui fait dialoguer héritage et modernité."
-
+"REEF":"Née en Arabie saoudite, REEF célèbre l'art de la parfumerie orientale. La maison associe les traditions olfactives arabes à une vision moderne et raffinée. Ses créations incarnent élégance, caractère et authenticité.",
+"MAISON FRAGRANZA":"Fondée à Paris en 2024, Maison Fragranza réinvente la parfumerie de niche. Ses créations unisexes, façonnées en France, allient savoir-faire, modernité et élégance. Chaque fragrance possède sa propre identité.",
+"PARIS CORNER":"Née à Dubaï, Paris Corner puise son inspiration dans la richesse de la parfumerie orientale. Depuis près de 30 ans, la maison explore des accords audacieux et contemporains. Son ambition : rendre le parfum accessible sans oublier le caractère.",
+"LATTAFA":"Fondée dans les années 1980, Lattafa est une maison familiale émiratie. Elle associe l'héritage de la parfumerie orientale à des créations modernes et audacieuses. Aujourd'hui, ses fragrances séduisent les amateurs de parfum dans le monde entier.",
+"IBRAQ":"Héritière d'une histoire familiale commencée à La Mecque en 1929, IBRAQ puise ses racines dans la tradition du parfum oriental. Oud, ambre et savoir-faire familial composent son univers. Une maison qui fait dialoguer héritage et modernité."
 };
 
-/* FILTRES */
-
-const brands = [
-  "TOUT",
-  "REEF",
-  "MAISON FRAGRANZA",
-  "PARIS CORNER",
-  "LATTAFA",
-  "IBRAQ",
-  "COFFRETS"
-];
-
+const brands = ["TOUT","REEF","MAISON FRAGRANZA","PARIS CORNER","LATTAFA","IBRAQ","COFFRETS"];
 let selected = "TOUT";
 
 function renderFilters(){
-
   document.getElementById("filters").innerHTML = brands.map(b =>
-    `<button type="button" class="${selected===b?'active':''}" data-brand="${b}">
-      ${b==="TOUT"?"TOUTE LA COLLECTION":b}
-    </button>`
+    `<button type="button" class="${selected===b?'active':''}" data-brand="${b}">${b==="TOUT"?"TOUTE LA COLLECTION":b}</button>`
   ).join("");
-
-  document.querySelectorAll("#filters button").forEach(btn => {
-
-    btn.addEventListener("click", () => {
-
-      selected = btn.dataset.brand;
-
-      renderFilters();
-      renderStory();
-      renderProducts();
-
-    });
-
-  });
-
+  document.querySelectorAll("#filters button").forEach(btn => btn.addEventListener("click", () => {
+    selected = btn.dataset.brand; renderFilters(); renderStory(); renderProducts();
+  }));
 }
-
-/* HISTOIRE DE LA MARQUE */
-
 function renderStory(){
-
   const box = document.getElementById("houseStory");
-
-  if(histories[selected]){
-
-    box.innerHTML = `
-      <strong>${selected}</strong>
-      ${histories[selected]}
-    `;
-
-    box.classList.add("visible");
-
-  }else{
-
-    box.innerHTML = "";
-    box.classList.remove("visible");
-
-  }
-
+  if(histories[selected]){box.innerHTML = `<strong>${selected}</strong>${histories[selected]}`;box.classList.add("visible");}
+  else{box.innerHTML = "";box.classList.remove("visible");}
 }
-
-/* AFFICHAGE DES PRODUITS */
-
 function renderProducts(){
-
-  const shown = products.filter(p => {
-
-    if(selected === "TOUT") return true;
-
-    if(selected === "COFFRETS") return p.type === "Coffret";
-
-    return p.brand === selected;
-
-  });
-
+  const shown = products.filter(p => selected==="TOUT" || (selected==="COFFRETS" ? p.type==="Coffret" : p.brand===selected));
   document.getElementById("products").innerHTML = shown.map(p => {
-
-    const stock = stocks[p.name] ?? 0;
-    const price = `${p.price} €`;
-
-    const old = p.old
-      ? `<span class="old-price">${p.old} €</span>`
-      : "";
-
-    const image = p.image
-      ? `<img src="${p.image}" alt="${p.name}" loading="lazy"
-          onerror="this.parentElement.innerHTML='<div class=&quot;no-photo&quot;>PHOTO EN COURS D’AJOUT</div>'">`
-      : `<div class="no-photo">PHOTO EN COURS D'AJOUT</div>`;
-
-    const notes = p.notes
-      ? `<div class="notes">
-          <span class="notes-label">NOTES OLFACTIVES</span>
-          ${p.notes}
-        </div>`
-      : "";
-
-    const volume = p.volume
-      ? `<div class="volume">${p.volume}</div>`
-      : "";
-
-    let stockText = "";
-    let stockClass = "";
-
-    if(stock === 0){
-
-      stockText = "Rupture de stock";
-      stockClass = "out";
-
-    }else if(stock <= 2){
-
-      stockText = `Plus que ${stock} disponible${stock>1?"s":""}`;
-      stockClass = "low";
-
-    }else{
-
-      stockText = `${stock} en stock`;
-
-    }
-
-    const message = encodeURIComponent(
-      `Bonjour SCENTORA, je souhaite commander : ${p.name} (${price}).`
-    );
-
-    const canOrder = stock > 0;
-
-    return `
-      <article class="card">
-
-        <div class="photo">
-          ${image}
-        </div>
-
-        <div class="brand">${p.brand}</div>
-
-        <div class="name">${p.name}</div>
-
-        <div class="description">
-          ${p.description || ""}
-        </div>
-
-        ${notes}
-
-        ${volume}
-
-        <div class="price">
-          ${old}${price}
-        </div>
-
-        <div class="stock ${stockClass}">
-          ${stockText}
-        </div>
-
-        <a class="order ${canOrder?"":"disabled"}"
-          ${canOrder
-            ? `href="https://wa.me/${WHATSAPP}?text=${message}" target="_blank" rel="noopener"`
-            : `aria-disabled="true"`}>
-          ${canOrder?"COMMANDER SUR WHATSAPP":"INDISPONIBLE"}
-        </a>
-
-      </article>
-    `;
-
+    const stock = stocks[p.name] ?? 0, price = `${p.price} €`;
+    const old = p.old ? `<span class="old-price">${p.old} €</span>` : "";
+    const image = p.image ? `<img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=&quot;no-photo&quot;>PHOTO EN COURS D’AJOUT</div>'">` : `<div class="no-photo">PHOTO EN COURS D'AJOUT</div>`;
+    const notes = p.notes ? `<div class="notes"><span class="notes-label">NOTES OLFACTIVES</span>${p.notes}</div>` : "";
+    const volume = p.volume ? `<div class="volume">${p.volume}</div>` : "";
+    let stockText="",stockClass="";
+    if(stock===0){stockText="Rupture de stock";stockClass="out";}
+    else if(stock<=2){stockText=`Plus que ${stock} disponible${stock>1?"s":""}`;stockClass="low";}
+    else{stockText=`${stock} en stock`;}
+    const message = encodeURIComponent(`Bonjour SCENTORA, je souhaite commander : ${p.name} (${price}).`);
+    const canOrder = stock>0;
+    const idx = products.indexOf(p);
+    return `<article class="card"><button class="card-title-button" type="button" data-detail="${idx}"><div class="photo">${image}</div><div class="brand">${p.brand}</div><div class="name">${p.name}</div></button><div class="description">${p.description||""}</div>${notes}${volume}<div class="price">${old}${price}</div><div class="stock ${stockClass}">${stockText}</div><div class="card-actions"><a class="whatsapp ${canOrder?"":"disabled"}" ${canOrder?`href="https://wa.me/${WHATSAPP}?text=${message}" target="_blank" rel="noopener"`:`aria-disabled="true"`}>${canOrder?"COMMANDER SUR WHATSAPP":"INDISPONIBLE"}</a><button class="add-cart" type="button" data-add="${idx}" ${canOrder?"":"disabled"}>AJOUTER AU PANIER</button></div></article>`;
   }).join("");
-
 }
+const drawer=document.getElementById("drawer");
+document.getElementById("openMenu").addEventListener("click",()=>{drawer.classList.add("open");drawer.setAttribute("aria-hidden","false");});
+document.getElementById("closeMenu").addEventListener("click",closeDrawer);
+drawer.addEventListener("click",e=>{if(e.target===drawer)closeDrawer();});
+function closeDrawer(){drawer.classList.remove("open");drawer.setAttribute("aria-hidden","true");}
+document.querySelectorAll(".drawer-link").forEach(link=>link.addEventListener("click",()=>{if(link.dataset.filter){selected=link.dataset.filter;renderFilters();renderStory();renderProducts();}closeDrawer();}));
+const backtop=document.getElementById("backtop");
+window.addEventListener("scroll",()=>backtop.classList.toggle("show",window.scrollY>500));
+backtop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+renderFilters();renderStory();renderProducts();
+syncProductsFromSupabase();
 
-/* OUVERTURE ET FERMETURE DU MENU */
-
-const drawer = document.getElementById("drawer");
-
-document.getElementById("openMenu").addEventListener("click", () => {
-
-  drawer.classList.add("open");
-  drawer.setAttribute("aria-hidden","false");
-
-});
-
-document.getElementById("closeMenu").addEventListener("click", closeDrawer);
-
-drawer.addEventListener("click", e => {
-
-  if(e.target === drawer){
-    closeDrawer();
+// Intro + trois effets de vaporisation synthétisés, aucun fichier audio externe.
+(() => {
+  const screen=document.getElementById('introScreen');
+  const soundBtn=document.getElementById('introSound');
+  const skip=document.getElementById('introSkip');
+  let audioCtx=null, soundEnabled=false, finished=false;
+  function spray(){
+    if(!soundEnabled) return;
+    try{
+      audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state==='suspended') audioCtx.resume();
+      const duration=.24, frames=Math.floor(audioCtx.sampleRate*duration);
+      const buffer=audioCtx.createBuffer(1,frames,audioCtx.sampleRate), data=buffer.getChannelData(0);
+      for(let i=0;i<frames;i++){const fade= Math.pow(1-i/frames,1.8);data[i]=(Math.random()*2-1)*fade*.48;}
+      const src=audioCtx.createBufferSource();src.buffer=buffer;
+      const filter=audioCtx.createBiquadFilter();filter.type='highpass';filter.frequency.value=1700;
+      const gain=audioCtx.createGain();gain.gain.setValueAtTime(.0001,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.22,audioCtx.currentTime+.025);gain.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);
+      src.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);src.start();src.stop(audioCtx.currentTime+duration);
+    }catch(e){console.warn('Audio non disponible',e);}
   }
+  function finish(){if(finished)return;finished=true;screen.classList.add('done');setTimeout(()=>screen.remove(),1100);}
+  soundBtn.addEventListener('click',()=>{soundEnabled=true;soundBtn.textContent='SON ACTIVÉ';spray();});
+  [650,1450,2250].forEach(t=>setTimeout(spray,t));
+  setTimeout(finish,3500);skip.addEventListener('click',finish);
+})();
 
-});
+// Bannière : ordre des visuels 1, 3, 2.
+(() => {
+  const track=document.getElementById('bannerTrack'),dots=[...document.querySelectorAll('#bannerDots button')];
+  let index=0,startX=0,timer;
+  function go(n){index=(n+3)%3;track.style.transform=`translateX(-${index*33.3333}%)`;dots.forEach((d,i)=>d.classList.toggle('active',i===index));}
+  document.getElementById('bannerPrev').onclick=()=>go(index-1);
+  document.getElementById('bannerNext').onclick=()=>go(index+1);
+  dots.forEach((d,i)=>d.onclick=()=>go(i));
+  const banner=document.getElementById('banner');
+  banner.addEventListener('touchstart',e=>startX=e.touches[0].clientX,{passive:true});
+  banner.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>45)go(index+(dx<0?1:-1));},{passive:true});
+  timer=setInterval(()=>go(index+1),5500);
+})();
 
-function closeDrawer(){
-
-  drawer.classList.remove("open");
-  drawer.setAttribute("aria-hidden","true");
-
+// Pages produit + panier multi-articles conservé sur l'appareil.
+const cartKey='scentora_cart_v1';
+let cart=JSON.parse(localStorage.getItem(cartKey)||'{}');
+function saveCart(){localStorage.setItem(cartKey,JSON.stringify(cart));renderCart();}
+function addToCart(index){const p=products[index],stock=Number(stocks[p.name]||0),qty=Number(cart[index]||0);if(qty>=stock){alert('Stock disponible insuffisant.');return;}cart[index]=qty+1;saveCart();}
+function renderCart(){
+  const count=Object.values(cart).reduce((a,b)=>a+Number(b),0);
+  document.getElementById('cartCount').textContent=count;
+  const box=document.getElementById('cartItems');let total=0;
+  const entries=Object.entries(cart).filter(([i,q])=>Number(q)>0);
+  if(!entries.length){box.innerHTML='<p>Votre panier est vide pour le moment.</p>';document.getElementById('cartTotal').textContent='';document.getElementById('cartWhatsApp').disabled=true;return;}
+  document.getElementById('cartWhatsApp').disabled=false;
+  box.innerHTML=entries.map(([i,q])=>{const p=products[Number(i)],line=p.price*Number(q);total+=line;return `<div class="cart-line"><div><strong>${p.name}</strong><small>${p.brand} · ${p.price} € l'unité</small><small>Sous-total : ${line.toFixed(2)} €</small></div><div class="cart-qty"><button data-minus="${i}">−</button><b>${q}</b><button data-plus="${i}">+</button><button data-remove="${i}" aria-label="Supprimer">×</button></div></div>`;}).join('');
+  document.getElementById('cartTotal').textContent='Total : '+total.toFixed(2)+' €';
 }
-
-/* OUVERTURE DU SOUS-MENU NOS COLLECTIONS */
-
-const collectionsToggle = document.getElementById("collectionsToggle");
-const collectionsSubmenu = document.getElementById("collectionsSubmenu");
-
-collectionsToggle.addEventListener("click", () => {
-
-  const isOpen = collectionsSubmenu.classList.toggle("open");
-
-  collectionsToggle.classList.toggle("open",isOpen);
-  collectionsToggle.setAttribute("aria-expanded",isOpen);
-
+document.addEventListener('click',e=>{
+  const add=e.target.closest('[data-add]');if(add)addToCart(Number(add.dataset.add));
+  const detail=e.target.closest('[data-detail]');if(detail)showDetail(Number(detail.dataset.detail));
+  const plus=e.target.closest('[data-plus]');if(plus){const i=plus.dataset.plus;addToCart(Number(i));}
+  const minus=e.target.closest('[data-minus]');if(minus){const i=minus.dataset.minus;cart[i]=Math.max(0,Number(cart[i])-1);if(!cart[i])delete cart[i];saveCart();}
+  const remove=e.target.closest('[data-remove]');if(remove){delete cart[remove.dataset.remove];saveCart();}
 });
-
-/* LIEN ACCUEIL ET CONTACT */
-
-document.querySelectorAll(".drawer-link").forEach(link => {
-
-  link.addEventListener("click", () => {
-
-    closeDrawer();
-
-  });
-
-});
-
-/* CLIC SUR UNE MARQUE */
-
-document.querySelectorAll(".brand-link").forEach(link => {
-
-  link.addEventListener("click", () => {
-
-    selected = link.dataset.brand;
-
-    renderFilters();
-    renderStory();
-    renderProducts();
-
-    closeDrawer();
-
-    setTimeout(() => {
-
-      document.getElementById("collection").scrollIntoView({
-        behavior:"smooth",
-        block:"start"
-      });
-
-    },250);
-
-  });
-
-});
-
-/* BOUTON RETOUR EN HAUT */
-
-const backtop = document.getElementById("backtop");
-
-window.addEventListener("scroll", () => {
-
-  backtop.classList.toggle("show",window.scrollY > 500);
-
-});
-
-backtop.addEventListener("click", () => {
-
-  window.scrollTo({
-    top:0,
-    behavior:"smooth"
-  });
-
-});
-
-/* LANCEMENT DU SITE */
-
-renderFilters();
-renderStory();
-renderProducts();
-
-/* RÉCUPÉRATION DES PRIX ET STOCKS DEPUIS SUPABASE */
-
-syncPublicProducts();
+function showDetail(i){
+  const p=products[i],stock=Number(stocks[p.name]||0),view=document.getElementById('detailView');
+  document.querySelectorAll('main,.promise,footer').forEach(el=>el.hidden=true);
+  view.hidden=false;view.innerHTML=`<button class="detail-back" id="detailBack">← RETOUR À LA COLLECTION</button><div class="detail-layout"><img class="detail-photo" src="${p.image||''}" alt="${p.name}"><div><div class="detail-brand">${p.brand}</div><h1 class="detail-name">${p.name}</h1><p class="detail-description">${p.description||''}</p>${p.notes?`<div class="detail-notes"><b>NOTES OLFACTIVES</b><br>${p.notes}</div>`:''}<div class="detail-price">${p.price} €</div><p>${p.volume||p.type||''} · ${stock>0?stock+' en stock':'Rupture de stock'}</p><div class="detail-actions"><button type="button" id="detailAdd" ${stock>0?'':'disabled'}>AJOUTER AU PANIER</button><a href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Bonjour SCENTORA, je souhaite commander : '+p.name+' ('+p.price+' €).')}" target="_blank" rel="noopener">COMMANDER SUR WHATSAPP</a></div></div></div>`;
+  document.getElementById('detailBack').onclick=closeDetail;
+  document.getElementById('detailAdd').onclick=()=>addToCart(i);
+  history.replaceState(null,'','#produit-'+(i+1));window.scrollTo(0,0);
+}
+function closeDetail(){document.getElementById('detailView').hidden=true;document.querySelectorAll('main,.promise,footer').forEach(el=>el.hidden=false);history.replaceState(null,'',location.pathname);document.getElementById('collection').scrollIntoView();}
+document.getElementById('cartOpen').onclick=()=>{document.getElementById('cartOverlay').classList.add('open');document.getElementById('cartOverlay').setAttribute('aria-hidden','false');renderCart();};
+document.getElementById('cartClose').onclick=()=>{document.getElementById('cartOverlay').classList.remove('open');document.getElementById('cartOverlay').setAttribute('aria-hidden','true');};
+document.getElementById('cartOverlay').addEventListener('click',e=>{if(e.target.id==='cartOverlay')document.getElementById('cartClose').click();});
+document.getElementById('cartWhatsApp').onclick=()=>{
+  const rows=Object.entries(cart).filter(([i,q])=>Number(q)>0);if(!rows.length)return;
+  let total=0,lines=rows.map(([i,q])=>{const p=products[Number(i)],sub=p.price*Number(q);total+=sub;return `• ${p.name} x${q} — ${p.price} € / unité = ${sub.toFixed(2)} €`;});
+  const message='Bonjour SCENTORA, je souhaite commander :%0A'+encodeURIComponent(lines.join('\n'))+'%0A%0ATotal : '+total.toFixed(2)+' €';
+  window.open('https://wa.me/'+WHATSAPP+'?text='+message,'_blank','noopener');
+};
+renderCart();
 
 </script>
 
 <!-- SCENTORA - ESPACE ADMIN -->
-
 <style>
-#adminAccess{position:fixed;bottom:18px;right:18px;z-index:9999;background:#c9a45c;color:#111;border:0;border-radius:30px;padding:13px 20px;font-weight:bold}
-#adminPanel{display:none;position:fixed;inset:0;z-index:10000;background:#111;color:#fff;padding:22px;overflow:auto;font-family:Arial}
+#adminAccess{position:fixed;bottom:18px;right:18px;z-index:9999;background:#c9a45c;color:#111;border:0;border-radius:30px;padding:13px 20px;font-weight:bold;cursor:pointer}
+#adminPanel{display:none;position:fixed;inset:0;z-index:10000;background:#111;color:#fff;padding:22px;overflow:auto;font-family:Arial,sans-serif}
 #adminPanel input{background:#222;color:white;border:1px solid #555;padding:10px;border-radius:8px;width:100%;margin:6px 0}
-#adminPanel button{background:#c9a45c;color:#111;border:0;padding:10px 14px;border-radius:8px;margin:6px 3px;font-weight:bold}
+#adminPanel button{background:#c9a45c;color:#111;border:0;padding:10px 14px;border-radius:8px;margin:6px 3px;font-weight:bold;cursor:pointer}
 .adminProduct{border:1px solid #444;padding:12px;margin:12px 0;border-radius:10px}
 </style>
-
-<button id="adminAccess">ADMIN SCENTORA</button>
-
+<button id="adminAccess" type="button">ADMIN SCENTORA</button>
 <div id="adminPanel">
   <h2>SCENTORA — Administration</h2>
-
   <div id="adminLogin">
     <p>Connexion administrateur</p>
     <input id="adminEmail" type="email" value="Scentoraprivate@gmail.com" placeholder="Email">
     <input id="adminPassword" type="password" placeholder="Mot de passe">
-    <button id="adminLoginBtn">Se connecter</button>
+    <button id="adminLoginBtn" type="button">Se connecter</button>
   </div>
-
   <div id="adminContent" style="display:none">
-    <button id="adminRefresh">Actualiser les produits</button>
-    <button id="adminLogout">Déconnexion</button>
+    <button id="adminRefresh" type="button">Actualiser les produits</button>
+    <button id="adminLogout" type="button">Déconnexion</button>
     <div id="adminProducts"></div>
   </div>
-
-  <button id="adminClose">Fermer</button>
+  <button id="adminClose" type="button">Fermer</button>
 </div>
-
 <script>
 (() => {
+  const panel=document.getElementById("adminPanel");
+  const login=document.getElementById("adminLogin");
+  const content=document.getElementById("adminContent");
+  const productsBox=document.getElementById("adminProducts");
+  document.getElementById("adminAccess").onclick=()=>{panel.style.display="block";};
+  document.getElementById("adminClose").onclick=()=>{panel.style.display="none";};
 
-  const panel = document.getElementById("adminPanel");
-  const login = document.getElementById("adminLogin");
-  const content = document.getElementById("adminContent");
-  const productsBox = document.getElementById("adminProducts");
-
-  document.getElementById("adminAccess").onclick = () => {
-    panel.style.display = "block";
-  };
-
-  document.getElementById("adminClose").onclick = () => {
-    panel.style.display = "none";
-  };
-
-  async function loadProducts() {
-
-    productsBox.innerHTML = "Chargement...";
-
-    const { data, error } = await supabaseClient
-      .from("products")
-      .select("id,name,price,stock")
-      .order("name");
-
-    if (error) {
-      productsBox.innerHTML = "Erreur : " + error.message;
-      return;
-    }
-
-    productsBox.innerHTML = "";
-
-    data.forEach(product => {
-
-      const item = document.createElement("div");
-      item.className = "adminProduct";
-
-      const title = document.createElement("h3");
-      title.textContent = product.name;
-
-      const price = document.createElement("input");
-      price.type = "number";
-      price.step = "0.01";
-      price.value = product.price;
-      price.placeholder = "Prix";
-
-      const stock = document.createElement("input");
-      stock.type = "number";
-      stock.step = "1";
-      stock.value = product.stock;
-      stock.placeholder = "Stock";
-
-      const save = document.createElement("button");
-      save.textContent = "Enregistrer";
-
-      save.onclick = async () => {
-
-        const newPrice = Number(price.value);
-        const newStock = Number(stock.value);
-
-        if(price.value === "" || stock.value === "" ||
-           !Number.isFinite(newPrice) || !Number.isInteger(newStock) ||
-           newPrice < 0 || newStock < 0){
-
-          alert("Vérifie le prix et le stock saisis.");
-          return;
-
-        }
-
-        save.disabled = true;
-        save.textContent = "Enregistrement...";
-
-        const { error } = await supabaseClient
-          .from("products")
-          .update({
-            price: newPrice,
-            stock: newStock
-          })
-          .eq("id", product.id);
-
-        if (error) {
-
-          alert("Erreur : " + error.message);
-
-        } else {
-
-          product.price = newPrice;
-          product.stock = newStock;
-
-          await syncPublicProducts();
-
-          alert(product.name + " mis à jour !");
-
-        }
-
-        save.disabled = false;
-        save.textContent = "Enregistrer";
-
+  async function loadProducts(){
+    productsBox.innerHTML="Chargement...";
+    const {data,error}=await supabaseClient.from("products").select("id,name,price,stock").order("name");
+    if(error){productsBox.textContent="Erreur : "+error.message;return;}
+    productsBox.innerHTML="";
+    (data||[]).forEach(product=>{
+      const item=document.createElement("div");item.className="adminProduct";
+      const title=document.createElement("h3");title.textContent=product.name;
+      const price=document.createElement("input");price.type="number";price.step="0.01";price.value=product.price;price.placeholder="Prix";price.setAttribute("aria-label","Prix de "+product.name);
+      const stock=document.createElement("input");stock.type="number";stock.step="1";stock.min="0";stock.value=product.stock;stock.placeholder="Stock";stock.setAttribute("aria-label","Stock de "+product.name);
+      const save=document.createElement("button");save.type="button";save.textContent="Enregistrer";
+      save.onclick=async()=>{
+        const newPrice=Number(price.value),newStock=Number(stock.value);
+        if(!Number.isFinite(newPrice)||newPrice<0||!Number.isInteger(newStock)||newStock<0){alert("Vérifie le prix et le stock saisis.");return;}
+        save.disabled=true;save.textContent="Enregistrement...";
+        const {error:updateError}=await supabaseClient.from("products").update({price:newPrice,stock:newStock}).eq("id",product.id);
+        save.disabled=false;save.textContent="Enregistrer";
+        if(updateError){alert("Erreur : "+updateError.message);return;}
+        product.price=newPrice;product.stock=newStock;
+        await syncProductsFromSupabase();
+        alert(product.name+" mis à jour ! Le site public affichera le nouveau stock.");
       };
-
-      item.append(title, price, stock, save);
-      productsBox.appendChild(item);
-
+      item.append(title,price,stock,save);productsBox.appendChild(item);
     });
-
   }
 
-  document.getElementById("adminLoginBtn").onclick = async () => {
-
-    const email = document.getElementById("adminEmail").value;
-    const password = document.getElementById("adminPassword").value;
-
-    const { error } = await supabaseClient.auth.signInWithPassword({
-      email,
-      password
-    });
-
-    if (error) {
-      alert("Connexion impossible : " + error.message);
-      return;
-    }
-
-    login.style.display = "none";
-    content.style.display = "block";
-
-    loadProducts();
-
+  document.getElementById("adminLoginBtn").onclick=async()=>{
+    const email=document.getElementById("adminEmail").value;
+    const password=document.getElementById("adminPassword").value;
+    const {error}=await supabaseClient.auth.signInWithPassword({email,password});
+    if(error){alert("Connexion impossible : "+error.message);return;}
+    login.style.display="none";content.style.display="block";loadProducts();
   };
-
-  document.getElementById("adminRefresh").onclick = loadProducts;
-
-  document.getElementById("adminLogout").onclick = async () => {
-
-    await supabaseClient.auth.signOut();
-
-    content.style.display = "none";
-    login.style.display = "block";
-
-    document.getElementById("adminPassword").value = "";
-
+  document.getElementById("adminRefresh").onclick=loadProducts;
+  document.getElementById("adminLogout").onclick=async()=>{
+    await supabaseClient.auth.signOut();content.style.display="none";login.style.display="block";document.getElementById("adminPassword").value="";
   };
-
 })();
 </script>
 
