@@ -554,6 +554,7 @@ renderCart();
 #adminAccess{position:fixed;bottom:18px;right:18px;z-index:9999;background:#c9a45c;color:#111;border:0;border-radius:30px;padding:13px 20px;font-weight:bold;cursor:pointer}
 #adminPanel{display:none;position:fixed;inset:0;z-index:10000;background:#111;color:#fff;padding:22px;overflow:auto;font-family:Arial,sans-serif}
 #adminPanel input{background:#222;color:white;border:1px solid #555;padding:10px;border-radius:8px;width:100%;margin:6px 0}
+#adminPanel #adminSearch{box-sizing:border-box;position:sticky;top:0;z-index:2;background:#292929;border:1px solid #c9a45c;padding:14px;font-size:16px;margin:14px 0}
 #adminPanel button{background:#c9a45c;color:#111;border:0;padding:10px 14px;border-radius:8px;margin:6px 3px;font-weight:bold;cursor:pointer}
 .adminProduct{border:1px solid #444;padding:12px;margin:12px 0;border-radius:10px}
 .adminProductFields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
@@ -574,6 +575,7 @@ renderCart();
   <div id="adminContent" style="display:none">
     <button id="adminRefresh" type="button">Actualiser les produits</button>
     <button id="adminLogout" type="button">Déconnexion</button>
+    <input id="adminSearch" type="search" placeholder="Rechercher un parfum ou un coffret…" aria-label="Rechercher un produit dans l’administration" autocomplete="off">
     <div id="adminProducts"></div>
   </div>
   <button id="adminClose" type="button">Fermer</button>
@@ -584,6 +586,18 @@ renderCart();
   const login=document.getElementById("adminLogin");
   const content=document.getElementById("adminContent");
   const productsBox=document.getElementById("adminProducts");
+  const searchInput=document.getElementById("adminSearch");
+  function normalizeProductSearch(value){
+    return String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("fr").trim();
+  }
+  function filterAdminProducts(){
+    const query=normalizeProductSearch(searchInput.value);
+    productsBox.querySelectorAll(".adminProduct").forEach(card=>{
+      const name=normalizeProductSearch(card.dataset.productName||card.querySelector("h3")?.textContent||"");
+      card.hidden=!!query&&!name.includes(query);
+    });
+  }
+  searchInput.addEventListener("input",filterAdminProducts);
   document.getElementById("adminAccess").onclick=()=>{panel.style.display="block";};
   document.getElementById("adminClose").onclick=()=>{panel.style.display="none";};
 
@@ -593,7 +607,7 @@ renderCart();
     if(error){productsBox.textContent="Erreur : "+error.message;return;}
     productsBox.innerHTML="";
     (data||[]).forEach(product=>{
-      const item=document.createElement("div");item.className="adminProduct";
+      const item=document.createElement("div");item.className="adminProduct";item.dataset.productName=product.name;
       const title=document.createElement("h3");title.textContent=product.name;
       const fields=document.createElement("div");fields.className="adminProductFields";
       const priceWrap=document.createElement("label");priceWrap.className="adminField";priceWrap.textContent="PRIX DE VENTE (€)";
@@ -621,6 +635,7 @@ renderCart();
       };
       item.append(title,fields,save);productsBox.appendChild(item);
     });
+    filterAdminProducts();
   }
 
   document.getElementById("adminLoginBtn").onclick=async()=>{
@@ -632,7 +647,7 @@ renderCart();
   };
   document.getElementById("adminRefresh").onclick=loadProducts;
   document.getElementById("adminLogout").onclick=async()=>{
-    await supabaseClient.auth.signOut();content.style.display="none";login.style.display="block";document.getElementById("adminPassword").value="";
+    await supabaseClient.auth.signOut();content.style.display="none";login.style.display="block";document.getElementById("adminPassword").value="";searchInput.value="";
   };
 })();
 </script>
