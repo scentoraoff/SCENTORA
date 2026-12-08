@@ -182,7 +182,6 @@ footer{background:#f1eee7;color:#665f52;border-color:var(--line)}
 @media(max-width:700px){.detail-layout{grid-template-columns:1fr;gap:18px}.header-actions .header-note{display:none}.header-actions{gap:0}.detail-view{padding-top:30px}.card-actions{grid-template-columns:1fr}.card-actions button,.card-actions a{font-size:8px}}
 
 
-.gender-label{display:inline-flex;align-items:center;margin-top:6px;padding:4px 9px;border:1px solid rgba(167,131,67,.45);border-radius:2px;color:#80602d;font-size:9px;letter-spacing:1.5px;font-weight:600;text-transform:uppercase;width:max-content}.card .gender-label{margin-bottom:3px}.detail-gender{margin:5px 0 14px!important}
 .detail-composition,.detail-story{margin-top:22px;padding:18px 0;border-top:1px solid rgba(167,131,67,.28);color:#62583f;font-size:14px;line-height:1.85}
 .detail-composition b,.detail-story b{display:block;color:#8a6a34;font-size:11px;letter-spacing:1.8px;margin-bottom:8px}
 .detail-composition p,.detail-story p{margin:0}
@@ -333,6 +332,9 @@ const products = [
 {brand:"REEF",name:"Bluest",volume:"150 ml",price:60,old:90,image:"B2A0DB11-EED7-4239-9678-5ACB5BF69AA0.png",description:"Une fragrance élégante et singulière, où la fraîcheur aromatique de la cardamome rencontre la noblesse de l'iris et la chaleur de l'ambre.",notes:"Cardamome • Iris • Ambre"},
 {brand:"REEF",name:"Aurum",volume:"150 ml",price:60,old:90,image:"FB224F62-28D1-4817-A1E9-B4C0EB8856D0.png",description:"Une ouverture fruitée et généreuse évolue vers un cœur floral gourmand. Une fragrance chaleureuse, pensée pour laisser une impression mémorable.",notes:"Ananas • Pomme • Fraise • Jasmin • Caramel • Cèdre • Musc • Ambre"},
 {brand:"REEF",name:"Veridian",volume:"150 ml",price:60,old:90,image:"F3AC0B19-3C73-4F7F-9EFE-42CBB5A325F6.png",description:"Une composition raffinée aux contrastes délicats. Les notes lumineuses et florales se fondent dans un sillage doux, vanillé et ambré.",notes:"Encens • Fleur d'amandier • Clémentine • Jasmin • Pivoine • Vanille • Ambre"},
+{brand:"REEF",name:"Pure Flower",volume:"150 ml",price:60,old:90,image:"pure-flower-scentora.png",description:"Une fragrance florale lumineuse où la fleur d’oranger rencontre la délicatesse du jasmin, sur un fond doux et enveloppant de musc.",notes:"Fleur d’oranger • Jasmin • Musc"},
+{brand:"REEF",name:"Lady Reef",volume:"150 ml",price:60,old:90,image:"lady-reef-scentora.png",description:"Une composition florale et fruitée, mêlant la fraîcheur des agrumes et des fruits noirs à un cœur délicat de fleurs et un fond musqué.",notes:"Cassis • Mandarine • Jasmin • Iris • Fleur d’oranger • Musc"},
+{brand:"REEF",name:"Pesca",volume:"150 ml",price:60,old:90,image:"pesca-scentora.png",description:"Une fragrance fruitée et élégante qui associe la douceur de la pêche à la finesse de l’iris, avec un fond végétal de maté.",notes:"Pêche • Iris • Maté"},
 {brand:"REEF",name:"Coffret Violet Musk",type:"Coffret",price:80,old:120,image:"655D05DF-CB9E-4781-97FA-A8941BCCCD43.png",description:"L'univers Violet Musk présenté dans un coffret élégant. Une belle attention à offrir ou à s'offrir.",notes:"Cashmeran • Bois • Ambroxan • Musc",composition:"1 parfum de 100 ml • 1 parfum pour cheveux de 50 ml • 1 beurre corporel de 50 g • 1 pendentif décoratif sculpté en forme de rose."},
 {brand:"REEF",name:"Coffret Pearl Musk",type:"Coffret",price:80,old:120,image:"F59EAE76-322F-423F-9D7B-56DE516D85C1.png",description:"Un coffret raffiné autour de Pearl Musk, idéal pour découvrir ou offrir cet univers doux et enveloppant.",notes:"Tête : Fleur d'oranger • Cœur : Cannelle • Fond : Praliné • Ambre • Musc",composition:"1 parfum de 100 ml • 1 parfum pour cheveux de 50 ml • 1 beurre corporel de 50 g • 1 pendentif décoratif sculpté en forme de rose.",story:"Une campagne dédiée à Pearl Musk met en scène Karim Benzema autour de cette signature parfumée. L’univers du coffret reprend cette même identité, avec quatre pièces coordonnées autour du parfum."},
 {brand:"MAISON FRAGRANZA",name:"Rosa Vento",volume:"100 ml",price:50,image:"rosa-vento.webp",description:"Une fragrance florale et fruitée qui associe l'éclat des fruits rouges à l'élégance d'une rose blanche. La vanille et le caramel apportent une touche douce et gourmande.",notes:"Fruits rouges • Fruits exotiques • Rose blanche • Musc poudré • Vanille crémeuse • Caramel fondant"},
@@ -348,6 +350,9 @@ const products = [
 
 const stocks = Object.fromEntries(products.map(p => [p.name, 0]));
 ["Sea Or","Coral Bloom","Zahwah","Summer Pink","33 White","Pearl Musk","Pure Fruity","Pure Musk","Violet Musk","Princess Reef","Bluest","Aurum","Veridian"].forEach(name => stocks[name] = 2);
+stocks["Pure Flower"] = 1;
+stocks["Lady Reef"] = 1;
+stocks["Pesca"] = 1;
 stocks["Coffret Violet Musk"] = 4;
 stocks["Coffret Pearl Musk"] = 4;
 ["Rosa Vento","Santal Gourmand","Fragamour","BLVD Haussmann","Cœur Blanc"].forEach(name => stocks[name] = 1);
@@ -407,15 +412,6 @@ function renderStory(){
   if(histories[selected]){box.innerHTML = `<strong>${selected}</strong>${histories[selected]}`;box.classList.add("visible");}
   else{box.innerHTML = "";box.classList.remove("visible");}
 }
-function getGenderLabel(p){
-  const name=(p.name||"").toLowerCase();
-  if(name.includes("princess reef") || name.includes("violet musk")) return "FEMME";
-  if(name.includes("art of universe")) return "HOMME";
-  return "UNISEXE";
-}
-function genderMarkup(p, extraClass=""){
-  return `<div class="gender-label ${extraClass}">${getGenderLabel(p)}</div>`;
-}
 function renderProducts(){
   const shown = products.filter(p => selected==="TOUT" || (selected==="COFFRETS" ? p.type==="Coffret" : p.brand===selected));
   document.getElementById("products").innerHTML = shown.map(p => {
@@ -424,7 +420,6 @@ function renderProducts(){
     const image = p.image ? `<img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=&quot;no-photo&quot;>PHOTO EN COURS D’AJOUT</div>'">` : `<div class="no-photo">PHOTO EN COURS D'AJOUT</div>`;
     const notes = p.notes ? `<div class="notes"><span class="notes-label">NOTES OLFACTIVES</span>${p.notes}</div>` : "";
     const volume = p.volume ? `<div class="volume">${p.volume}</div>` : "";
-    const gender = genderMarkup(p);
     let stockText="",stockClass="";
     if(stock===0){stockText="Rupture de stock";stockClass="out";}
     else if(stock<=2){stockText=`Plus que ${stock} disponible${stock>1?"s":""}`;stockClass="low";}
@@ -432,7 +427,7 @@ function renderProducts(){
     const message = encodeURIComponent(`Bonjour SCENTORA, je souhaite commander : ${p.name} (${price}).`);
     const canOrder = stock>0;
     const idx = products.indexOf(p);
-    return `<article class="card"><button class="card-title-button" type="button" data-detail="${idx}"><div class="photo">${image}</div><div class="brand">${p.brand}</div><div class="name">${p.name}</div></button><div class="description">${p.description||""}</div>${notes}${volume}${gender}<div class="price">${old}${price}</div><div class="stock ${stockClass}">${stockText}</div><div class="card-actions"><a class="whatsapp ${canOrder?"":"disabled"}" ${canOrder?`href="https://wa.me/${WHATSAPP}?text=${message}" target="_blank" rel="noopener"`:`aria-disabled="true"`}>${canOrder?"COMMANDER SUR WHATSAPP":"INDISPONIBLE"}</a><button class="add-cart" type="button" data-add="${idx}" ${canOrder?"":"disabled"}>AJOUTER AU PANIER</button></div></article>`;
+    return `<article class="card"><button class="card-title-button" type="button" data-detail="${idx}"><div class="photo">${image}</div><div class="brand">${p.brand}</div><div class="name">${p.name}</div></button><div class="description">${p.description||""}</div>${notes}${volume}<div class="price">${old}${price}</div><div class="stock ${stockClass}">${stockText}</div><div class="card-actions"><a class="whatsapp ${canOrder?"":"disabled"}" ${canOrder?`href="https://wa.me/${WHATSAPP}?text=${message}" target="_blank" rel="noopener"`:`aria-disabled="true"`}>${canOrder?"COMMANDER SUR WHATSAPP":"INDISPONIBLE"}</a><button class="add-cart" type="button" data-add="${idx}" ${canOrder?"":"disabled"}>AJOUTER AU PANIER</button></div></article>`;
   }).join("");
 }
 const drawer=document.getElementById("drawer");
@@ -541,7 +536,7 @@ document.addEventListener('click',e=>{
 function showDetail(i){
   const p=products[i],stock=Number(stocks[p.name]||0),view=document.getElementById('detailView');
   document.querySelectorAll('main,.promise,footer').forEach(el=>el.hidden=true);
-  view.hidden=false;view.innerHTML=`<button class="detail-back" id="detailBack">← RETOUR À LA COLLECTION</button><div class="detail-layout"><img class="detail-photo" src="${p.image||''}" alt="${p.name}"><div><div class="detail-brand">${p.brand}</div><h1 class="detail-name">${p.name}</h1><p class="detail-description">${p.description||''}</p>${p.notes?`<div class="detail-notes"><b>NOTES OLFACTIVES</b><br>${p.notes}</div>`:''}${p.composition?`<div class="detail-composition"><b>COMPOSITION DU COFFRET</b><p>${p.composition}</p></div>`:''}${p.story?`<div class="detail-story"><b>L’UNIVERS PEARL MUSK</b><p>${p.story}</p></div>`:''}<div class="detail-price">${p.old?`<span class="old-price">${p.old} €</span>`:''}${p.price} €</div><p>${p.volume||p.type||''}</p>${genderMarkup(p,"detail-gender")}<p>${stock>0?stock+' en stock':'Rupture de stock'}</p><div class="detail-actions"><button type="button" id="detailAdd" ${stock>0?'':'disabled'}>AJOUTER AU PANIER</button><a href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Bonjour SCENTORA, je souhaite commander : '+p.name+' ('+p.price+' €).')}" target="_blank" rel="noopener">COMMANDER SUR WHATSAPP</a></div></div></div>`;
+  view.hidden=false;view.innerHTML=`<button class="detail-back" id="detailBack">← RETOUR À LA COLLECTION</button><div class="detail-layout"><img class="detail-photo" src="${p.image||''}" alt="${p.name}"><div><div class="detail-brand">${p.brand}</div><h1 class="detail-name">${p.name}</h1><p class="detail-description">${p.description||''}</p>${p.notes?`<div class="detail-notes"><b>NOTES OLFACTIVES</b><br>${p.notes}</div>`:''}${p.composition?`<div class="detail-composition"><b>COMPOSITION DU COFFRET</b><p>${p.composition}</p></div>`:''}${p.story?`<div class="detail-story"><b>L’UNIVERS PEARL MUSK</b><p>${p.story}</p></div>`:''}<div class="detail-price">${p.old?`<span class="old-price">${p.old} €</span>`:''}${p.price} €</div><p>${p.volume||p.type||''} · ${stock>0?stock+' en stock':'Rupture de stock'}</p><div class="detail-actions"><button type="button" id="detailAdd" ${stock>0?'':'disabled'}>AJOUTER AU PANIER</button><a href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Bonjour SCENTORA, je souhaite commander : '+p.name+' ('+p.price+' €).')}" target="_blank" rel="noopener">COMMANDER SUR WHATSAPP</a></div></div></div>`;
   document.getElementById('detailBack').onclick=closeDetail;
   document.getElementById('detailAdd').onclick=()=>addToCart(i);
   history.replaceState(null,'','#produit-'+(i+1));window.scrollTo(0,0);
